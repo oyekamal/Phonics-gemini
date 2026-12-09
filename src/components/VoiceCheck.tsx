@@ -16,9 +16,9 @@ interface Take {
   kind: string;
 }
 type Manifest = { accents: Record<SgAccent, Record<string, Take[]>> };
-type Mark = { verdict?: 'right' | 'wrong'; note?: string };
+type Mark = { verdict?: 'right' | 'wrong'; note?: string; spelling?: string };
 
-const MARKS_KEY = 'sg_voice_marks_v1';
+const MARKS_KEY = 'sg_voice_marks_v2';
 
 function loadMarks(): Record<string, Mark> {
   try {
@@ -26,6 +26,13 @@ function loadMarks(): Record<string, Mark> {
   } catch {
     return {};
   }
+}
+
+/** "bf_emma" -> Kokoro, "ref:kokoro bf_emma" -> Chatterbox, "parler-slow" -> Parler */
+export function describeTake(t: Take): { model: string; voice: string } {
+  if (t.voice.startsWith('ref:')) return { model: 'Chatterbox', voice: `tone of ${t.voice.split(' ').pop()}` };
+  if (t.voice.startsWith('parler')) return { model: 'Parler-TTS', voice: t.voice.replace('parler-', '') + ' voice' };
+  return { model: 'Kokoro', voice: t.voice };
 }
 
 export function VoiceCheck({
@@ -40,7 +47,6 @@ export function VoiceCheck({
   const [error, setError] = useState('');
   const [marks, setMarks] = useState<Record<string, Mark>>(loadMarks);
   const [, bump] = useState(0);
-  const [showSource, setShowSource] = useState(false);
   const [copied, setCopied] = useState(false);
 
   useEffect(() => {
@@ -67,14 +73,21 @@ export function VoiceCheck({
   const copyReview = async () => {
     const lines = [`Sound Garden voice check (${accent === 'uk' ? 'British' : 'American'} woman)`];
     for (const p of ready) {
-      const pick = getSgPick(accent, p.id);
-      const t = takesFor(p.id).find((x) => x.n === pick);
-      const m = marks[`${accent}:${p.id}`] || {};
-      lines.push(
-        `${p.grapheme} /${p.ipa}/ ${p.exampleWord}: take ${pick} (${t?.voice ?? '?'}, "${t?.text ?? '?'}") ${
-          m.verdict ? m.verdict.toUpperCase() : '-'
-        }${m.note ? ' - ' + m.note : ''}`
-      );
+      const sKey = `${accent}:${p.id}`;
+      const out: string[] = [];
+      for (const t of takesFor(p.id)) {
+        const m = marks[`${sKey}:${t.n}`] || {};
+        if (!m.verdict && !m.note && !m.spelling) continue;
+        const d = describeTake(t);
+        out.push(
+          `  take ${t.n} [${d.model} ${d.voice}, spelling "${t.text}"]: ${m.verdict ? m.verdict.toUpperCase() : '-'}${
+            m.note ? ' - ' + m.note : ''
+          }${m.spelling ? ` | try spelling: "${m.spelling}"` : ''}`
+        );
+      }
+      const s = marks[sKey] || {};
+      if (s.spelling) out.push(`  new spelling to try: "${s.spelling}"`);
+      if (out.length) lines.push(`${p.grapheme} /${p.ipa}/ ${p.exampleWord} (using take ${getSgPick(accent, p.id)})`, ...out);
     }
     try {
       await navigator.clipboard.writeText(lines.join('\n'));
@@ -106,10 +119,6 @@ export function VoiceCheck({
             </button>
           ))}
         </div>
-        <label className="flex items-center gap-2 text-sm text-slate-600">
-          <input type="checkbox" checked={showSource} onChange={(e) => setShowSource(e.target.checked)} />
-          Show how each take was made
-        </label>
         <button
           type="button"
           onClick={copyReview}
@@ -119,15 +128,15 @@ export function VoiceCheck({
         </button>
       </div>
       <p className="text-sm text-slate-600">
-        Play each take, press <b>Use</b> on the best one (the whole app then plays it), and mark it right or wrong.
+        Each take shows the model, the voice and the spelling it was given. Mark it right or wrong, say what is wrong,
+        and type a better spelling to try. A spelling between slashes, like <code>/ææ/</code>, means the sound was typed in directly instead of letters. <b>Use</b> makes the whole app play that take.
         {` ${ready.length} sounds ready, ${missing.length} not made yet.`}
       </p>
 
-      <ul className="space-y-3">
+      <ul className="space-y-4">
         {ready.map((p) => {
           const pick = getSgPick(accent, p.id);
-          const key = `${accent}:${p.id}`;
-          const m = marks[key] || {};
+          const sKey = `${accent}:${p.id}`;
           return (
             <li key={p.id} className="rounded-2xl border border-slate-200 bg-white p-4">
               <div className="flex flex-wrap items-baseline gap-3">
@@ -136,64 +145,89 @@ export function VoiceCheck({
                   /{p.ipa}/ as in {p.emoji} {p.exampleWord}
                 </span>
               </div>
-              <div className="mt-3 flex flex-wrap gap-2">
-                {takesFor(p.id).map((t) => (
-                  <div
-                    key={t.n}
-                    className={`flex items-center rounded-xl border ${
-                      t.n === pick ? 'border-emerald-500 bg-emerald-50' : 'border-slate-200'
-                    }`}
-                  >
-                    <button
-                      type="button"
-                      onClick={() => PhonicsAudioEngine.playUrl(sgClipUrl(accent, p.id, t.n))}
-                      className="px-3 py-2 text-sm font-bold min-h-11"
-                      title={showSource ? `${t.voice} · ${t.text}` : undefined}
+              <div className="mt-3 space-y-2">
+                {takesFor(p.id).map((t) => {
+                  const key = `${sKey}:${t.n}`;
+                  const m = marks[key] || {};
+                  const d = describeTake(t);
+                  const using = t.n === pick;
+                  return (
+                    <div
+                      key={t.n}
+                      className={`grid gap-2 rounded-xl border p-2 sm:grid-cols-[auto_minmax(12rem,1fr)_auto_minmax(10rem,1.2fr)_minmax(8rem,0.8fr)] items-center ${
+                        using ? 'border-emerald-500 bg-emerald-50/60' : 'border-slate-200'
+                      }`}
                     >
-                      ▶ {t.n}
-                      {showSource && <span className="ml-1 font-normal text-slate-500">{t.voice} · {t.text}</span>}
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setSgPick(accent, p.id, t.n);
-                        bump((x) => x + 1);
-                      }}
-                      className="border-l border-slate-200 px-2 py-2 text-xs font-bold text-slate-600 min-h-11"
-                      aria-pressed={t.n === pick}
-                    >
-                      {t.n === pick ? 'Using' : 'Use'}
-                    </button>
-                  </div>
-                ))}
+                      <button
+                        type="button"
+                        onClick={() => PhonicsAudioEngine.playUrl(sgClipUrl(accent, p.id, t.n))}
+                        className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-bold min-h-11"
+                        aria-label={`Play take ${t.n}`}
+                      >
+                        ▶ {t.n}
+                      </button>
+                      <div className="text-sm leading-tight">
+                        <div className="font-bold text-slate-900">{d.model}</div>
+                        <div className="text-slate-500">
+                          {d.voice} · spelling <code className="rounded bg-slate-100 px-1 text-slate-900">{t.text}</code>
+                        </div>
+                      </div>
+                      <div className="flex gap-1">
+                        <button
+                          type="button"
+                          onClick={() => saveMark(key, { verdict: 'right' })}
+                          className={`rounded-lg border px-3 py-2 text-sm font-bold min-h-11 ${
+                            m.verdict === 'right' ? 'border-emerald-600 bg-emerald-600 text-white' : 'border-slate-200 bg-white'
+                          }`}
+                        >
+                          Right
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => saveMark(key, { verdict: 'wrong' })}
+                          className={`rounded-lg border px-3 py-2 text-sm font-bold min-h-11 ${
+                            m.verdict === 'wrong' ? 'border-red-600 bg-red-600 text-white' : 'border-slate-200 bg-white'
+                          }`}
+                        >
+                          Wrong
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setSgPick(accent, p.id, t.n);
+                            bump((x) => x + 1);
+                          }}
+                          aria-pressed={using}
+                          className="rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs font-bold text-slate-700 min-h-11"
+                        >
+                          {using ? 'Using' : 'Use'}
+                        </button>
+                      </div>
+                      <input
+                        value={m.note || ''}
+                        onChange={(e) => saveMark(key, { note: e.target.value })}
+                        placeholder="Comment (what is wrong?)"
+                        aria-label={`Comment on take ${t.n} of ${p.grapheme}`}
+                        className="rounded-lg border border-slate-200 px-3 py-2 text-sm min-h-11"
+                      />
+                      <input
+                        value={m.spelling || ''}
+                        onChange={(e) => saveMark(key, { spelling: e.target.value })}
+                        placeholder={`Better spelling than "${t.text}"`}
+                        aria-label={`Better spelling for take ${t.n} of ${p.grapheme}`}
+                        className="rounded-lg border border-slate-200 px-3 py-2 text-sm min-h-11"
+                      />
+                    </div>
+                  );
+                })}
               </div>
-              <div className="mt-3 flex flex-wrap items-center gap-2">
-                <button
-                  type="button"
-                  onClick={() => saveMark(key, { verdict: 'right' })}
-                  className={`rounded-lg border px-3 py-1.5 text-sm font-bold min-h-11 ${
-                    m.verdict === 'right' ? 'border-emerald-600 bg-emerald-600 text-white' : 'border-slate-200'
-                  }`}
-                >
-                  Right
-                </button>
-                <button
-                  type="button"
-                  onClick={() => saveMark(key, { verdict: 'wrong' })}
-                  className={`rounded-lg border px-3 py-1.5 text-sm font-bold min-h-11 ${
-                    m.verdict === 'wrong' ? 'border-red-600 bg-red-600 text-white' : 'border-slate-200'
-                  }`}
-                >
-                  Wrong
-                </button>
-                <input
-                  value={m.note || ''}
-                  onChange={(e) => saveMark(key, { note: e.target.value })}
-                  placeholder="Note (what is wrong?)"
-                  aria-label={`Note for ${p.grapheme}`}
-                  className="flex-1 min-w-48 rounded-lg border border-slate-200 px-3 py-2 text-sm"
-                />
-              </div>
+              <input
+                value={marks[sKey]?.spelling || ''}
+                onChange={(e) => saveMark(sKey, { spelling: e.target.value })}
+                placeholder="New spelling to try for this sound (any model)"
+                aria-label={`New spelling to try for ${p.grapheme}`}
+                className="mt-3 w-full rounded-lg border border-dashed border-slate-300 px-3 py-2 text-sm min-h-11"
+              />
             </li>
           );
         })}
