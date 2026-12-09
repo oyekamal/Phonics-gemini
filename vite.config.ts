@@ -6,6 +6,8 @@ import {defineConfig} from 'vite';
 
 export default defineConfig(() => {
   return {
+    // ponytail: relative base so the build works on GitHub Pages and locally
+    base: './',
     plugins: [
       react(),
       tailwindcss(),

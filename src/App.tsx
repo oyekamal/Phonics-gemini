@@ -18,10 +18,11 @@ import { WordBlender } from './components/WordBlender';
 import { ListenAndFindGame } from './components/ListenAndFindGame';
 import { TeacherAudioLab } from './components/TeacherAudioLab';
 import { AudioSettingsDrawer } from './components/AudioSettingsDrawer';
+import { VoiceCheck } from './components/VoiceCheck';
 
-type AppTab = 'soundboard' | 'blender' | 'quiz' | 'lab';
+type AppTab = 'soundboard' | 'blender' | 'quiz' | 'lab' | 'voices';
 
-const CONFIG_STORAGE_KEY = 'phonics_studio_audio_config_v1';
+const CONFIG_STORAGE_KEY = 'phonics_studio_audio_config_v2';
 const CUSTOM_TTS_STORAGE_KEY = 'phonics_studio_custom_tts_v1';
 
 export default function App() {
@@ -105,6 +106,7 @@ export default function App() {
     { id: 'blender', label: 'Word Blender' },
     { id: 'quiz', label: 'Listen & Find' },
     { id: 'lab', label: 'Teacher Audio Lab' },
+    { id: 'voices', label: 'Voice Check' },
   ];
 
   const proActive = audioConfig.provider !== 'browser' && hasActiveProKey(audioConfig);
@@ -225,6 +227,12 @@ export default function App() {
             onOpenSettings={() => setSettingsOpen(true)}
             onStatusMessage={handleStatusMessage}
             cacheVersion={cacheVersion}
+          />
+        )}
+        {activeTab === 'voices' && (
+          <VoiceCheck
+            config={audioConfig}
+            onChangeAccent={(a) => setAudioConfig({ ...audioConfig, provider: 'soundgarden', sgAccent: a })}
           />
         )}
       </main>

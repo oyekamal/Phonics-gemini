@@ -4,10 +4,12 @@ import {
   buildSsmlTag,
 } from '../data/phonemes';
 
-export type AudioProvider = 'browser' | 'elevenlabs' | 'azure' | 'google';
+export type AudioProvider = 'soundgarden' | 'browser' | 'elevenlabs' | 'azure' | 'google';
+export type SgAccent = 'uk' | 'us';
 
 export interface AudioEngineConfig {
   provider: AudioProvider;
+  sgAccent: SgAccent;
   browserVoiceURI: string;
   speechRate: number;
   elevenLabsApiKey: string;
@@ -21,7 +23,8 @@ export interface AudioEngineConfig {
 }
 
 export const DEFAULT_AUDIO_CONFIG: AudioEngineConfig = {
-  provider: 'browser',
+  provider: 'soundgarden',
+  sgAccent: 'uk',
   browserVoiceURI: '',
   speechRate: 0.9,
   elevenLabsApiKey: '',
@@ -33,6 +36,32 @@ export const DEFAULT_AUDIO_CONFIG: AudioEngineConfig = {
   googleVoiceName: 'en-US-Neural2-F',
   uiSoundsMuted: false,
 };
+
+// Sound Garden recorded voices: public/voices/<accent>/<phonemeId>/<take>.mp3
+export const SG_PICKS_KEY = 'sg_voice_picks_v1';
+
+export function getSgPick(accent: SgAccent, phonemeId: string): number {
+  try {
+    const picks = JSON.parse(localStorage.getItem(SG_PICKS_KEY) || '{}');
+    return picks?.[accent]?.[phonemeId] ?? 1;
+  } catch {
+    return 1;
+  }
+}
+
+export function setSgPick(accent: SgAccent, phonemeId: string, take: number): void {
+  try {
+    const picks = JSON.parse(localStorage.getItem(SG_PICKS_KEY) || '{}');
+    picks[accent] = { ...(picks[accent] || {}), [phonemeId]: take };
+    localStorage.setItem(SG_PICKS_KEY, JSON.stringify(picks));
+  } catch {
+    // storage unavailable: pick lasts for this visit only
+  }
+}
+
+export function sgClipUrl(accent: SgAccent, phonemeId: string, take: number): string {
+  return `${import.meta.env.BASE_URL}voices/${accent}/${phonemeId}/${take}.mp3`;
+}
 
 const DB_NAME = 'PhonicsStudioAudioDB';
 const DB_VERSION = 1;
@@ -439,12 +468,34 @@ class PhonicsAudioEngineImpl {
     });
   }
 
+  playUrl(url: string): Promise<boolean> {
+    return new Promise((resolve) => {
+      stopAllSpeech();
+      const audio = new Audio(url);
+      currentAudioElement = audio;
+      const finish = (ok: boolean) => () => {
+        if (currentAudioElement === audio) currentAudioElement = null;
+        resolve(ok);
+      };
+      audio.onended = finish(true);
+      audio.onerror = finish(false);
+      audio.play().catch(finish(false));
+    });
+  }
+
   async speakPhoneme(
     phoneme: Phoneme,
     config: AudioEngineConfig,
     customTts?: string
   ): Promise<{ usedPro: boolean; error?: string }> {
     const respelling = (customTts ?? phoneme.ttsRespelling).trim() || phoneme.ttsRespelling;
+
+    if (config.provider === 'soundgarden') {
+      const accent = config.sgAccent || 'uk';
+      const ok = await this.playUrl(sgClipUrl(accent, phoneme.id, getSgPick(accent, phoneme.id)));
+      if (ok) return { usedPro: true };
+      // ponytail: no recorded clip for this sound yet, fall back to the browser voice
+    }
 
     if (config.provider !== 'browser' && hasActiveProKey(config)) {
       try {
@@ -474,6 +525,11 @@ class PhonicsAudioEngineImpl {
   }
 
   async speakWord(word: string, config: AudioEngineConfig): Promise<void> {
+    if (config.provider === 'soundgarden') {
+      const url = `${import.meta.env.BASE_URL}voices/words/${config.sgAccent || 'uk'}/${encodeURIComponent(word.toLowerCase())}.mp3`;
+      if (await this.playUrl(url)) return;
+      // ponytail: word not recorded yet, fall back to the browser voice
+    }
     await this.speakWithBrowserTTS(word, {
       voiceURI: config.browserVoiceURI,
       rate: Math.max(0.8, Math.min(1.05, config.speechRate)),

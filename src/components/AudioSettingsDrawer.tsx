@@ -91,13 +91,14 @@ export const AudioSettingsDrawer: React.FC<AudioSettingsDrawerProps> = ({
   const otherVoices = voices.filter((v) => !v.lang.toLowerCase().startsWith('en'));
 
   const providerTabs: { id: AudioProvider; label: string; sub: string }[] = [
-    { id: 'browser', label: 'Browser Voice', sub: 'Zero-config default' },
+    { id: 'soundgarden', label: 'Sound Garden Voices', sub: 'Recorded clips (default)' },
+    { id: 'browser', label: 'Browser Voice', sub: 'Zero-config fallback' },
     { id: 'elevenlabs', label: 'ElevenLabs', sub: 'eleven_flash_v2' },
     { id: 'azure', label: 'Azure Speech', sub: 'W3C SSML IPA' },
     { id: 'google', label: 'Google Cloud', sub: 'Neural2 SSML' },
   ];
 
-  const isProMode = config.provider !== 'browser';
+  const isProMode = config.provider !== 'browser' && config.provider !== 'soundgarden';
   const proReady = hasActiveProKey(config);
 
   return (
@@ -162,6 +163,24 @@ export const AudioSettingsDrawer: React.FC<AudioSettingsDrawerProps> = ({
                 );
               })}
             </div>
+            {config.provider === 'soundgarden' && (
+              <div className="mt-3 flex gap-2" role="group" aria-label="Sound Garden accent">
+                {(['uk', 'us'] as const).map((acc) => (
+                  <button
+                    key={acc}
+                    type="button"
+                    onClick={() => updateField('sgAccent', acc)}
+                    className={`flex-1 rounded-xl border px-3 py-2 text-sm font-bold ${
+                      config.sgAccent === acc
+                        ? 'border-amber-500 bg-amber-50/70 text-slate-900'
+                        : 'border-slate-200 bg-white text-slate-600 hover:bg-slate-50'
+                    }`}
+                  >
+                    {acc === 'uk' ? 'British woman' : 'American woman'}
+                  </button>
+                ))}
+              </div>
+            )}
           </section>
 
           {/* Browser Voice & Rate Controls */}
