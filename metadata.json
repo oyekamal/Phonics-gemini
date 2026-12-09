@@ -1,0 +1,6 @@
+{
+  "name": "Phonics Studio",
+  "description": "Interactive Montessori-inspired English phonics learning studio for all 44 phonemes, word blending, listening games, and SSML/MP3 teacher audio export.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,485 @@
+import {
+  Phoneme,
+  buildFullSsmlDocument,
+  buildSsmlTag,
+} from '../data/phonemes';
+
+export type AudioProvider = 'browser' | 'elevenlabs' | 'azure' | 'google';
+
+export interface AudioEngineConfig {
+  provider: AudioProvider;
+  browserVoiceURI: string;
+  speechRate: number;
+  elevenLabsApiKey: string;
+  elevenLabsVoiceId: string;
+  azureApiKey: string;
+  azureRegion: string;
+  azureVoiceName: string;
+  googleApiKey: string;
+  googleVoiceName: string;
+  uiSoundsMuted: boolean;
+}
+
+export const DEFAULT_AUDIO_CONFIG: AudioEngineConfig = {
+  provider: 'browser',
+  browserVoiceURI: '',
+  speechRate: 0.9,
+  elevenLabsApiKey: '',
+  elevenLabsVoiceId: '21m00Tcm4TlvDq8ikWAM', // Rachel (natural US English)
+  azureApiKey: '',
+  azureRegion: 'eastus',
+  azureVoiceName: 'en-US-AnaNeural', // Child-friendly US English neural voice
+  googleApiKey: '',
+  googleVoiceName: 'en-US-Neural2-F',
+  uiSoundsMuted: false,
+};
+
+const DB_NAME = 'PhonicsStudioAudioDB';
+const DB_VERSION = 1;
+const STORE_NAME = 'mp3_cache';
+
+const PREFERRED_VOICE_PATTERNS = [
+  /google us english/i,
+  /samantha/i,
+  /\bava\b/i,
+  /allison/i,
+  /microsoft aria/i,
+  /microsoft jenny/i,
+  /microsoft zira/i,
+  /karen/i,
+  /en[-_]us/i,
+];
+
+function openAudioDB(): Promise<IDBDatabase | null> {
+  if (typeof indexedDB === 'undefined') return Promise.resolve(null);
+  return new Promise((resolve) => {
+    try {
+      const request = indexedDB.open(DB_NAME, DB_VERSION);
+      request.onupgradeneeded = () => {
+        const db = request.result;
+        if (!db.objectStoreNames.contains(STORE_NAME)) {
+          db.createObjectStore(STORE_NAME);
+        }
+      };
+      request.onsuccess = () => resolve(request.result);
+      request.onerror = () => resolve(null);
+    } catch {
+      resolve(null);
+    }
+  });
+}
+
+async function getCachedBlobFromIDB(key: string): Promise<Blob | null> {
+  const db = await openAudioDB();
+  if (!db) return null;
+  return new Promise((resolve) => {
+    try {
+      const tx = db.transaction(STORE_NAME, 'readonly');
+      const store = tx.objectStore(STORE_NAME);
+      const req = store.get(key);
+      req.onsuccess = () => resolve((req.result as Blob) || null);
+      req.onerror = () => resolve(null);
+    } catch {
+      resolve(null);
+    }
+  });
+}
+
+async function putCachedBlobInIDB(key: string, blob: Blob): Promise<void> {
+  const db = await openAudioDB();
+  if (!db) return;
+  return new Promise((resolve) => {
+    try {
+      const tx = db.transaction(STORE_NAME, 'readwrite');
+      const store = tx.objectStore(STORE_NAME);
+      store.put(blob, key);
+      tx.oncomplete = () => resolve();
+      tx.onerror = () => resolve();
+    } catch {
+      resolve();
+    }
+  });
+}
+
+export async function clearAllCachedAudioBlobs(): Promise<void> {
+  memoryBlobCache.clear();
+  const db = await openAudioDB();
+  if (!db) return;
+  return new Promise((resolve) => {
+    try {
+      const tx = db.transaction(STORE_NAME, 'readwrite');
+      tx.objectStore(STORE_NAME).clear();
+      tx.oncomplete = () => resolve();
+      tx.onerror = () => resolve();
+    } catch {
+      resolve();
+    }
+  });
+}
+
+export async function getAllCachedKeys(): Promise<string[]> {
+  const db = await openAudioDB();
+  if (!db) return Array.from(memoryBlobCache.keys());
+  return new Promise((resolve) => {
+    try {
+      const tx = db.transaction(STORE_NAME, 'readonly');
+      const req = tx.objectStore(STORE_NAME).getAllKeys();
+      req.onsuccess = () => resolve((req.result as string[]) || []);
+      req.onerror = () => resolve(Array.from(memoryBlobCache.keys()));
+    } catch {
+      resolve(Array.from(memoryBlobCache.keys()));
+    }
+  });
+}
+
+const memoryBlobCache = new Map<string, Blob>();
+let currentAudioElement: HTMLAudioElement | null = null;
+let currentObjectUrl: string | null = null;
+
+function stopActiveAudioElement(): void {
+  if (currentAudioElement) {
+    currentAudioElement.pause();
+    currentAudioElement.currentTime = 0;
+    currentAudioElement = null;
+  }
+  if (currentObjectUrl) {
+    URL.revokeObjectURL(currentObjectUrl);
+    currentObjectUrl = null;
+  }
+}
+
+export function stopAllSpeech(): void {
+  stopActiveAudioElement();
+  if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
+    window.speechSynthesis.cancel();
+  }
+}
+
+export function getCacheKeyForPhoneme(
+  phoneme: Phoneme,
+  config: AudioEngineConfig,
+  customTts?: string
+): string {
+  const ssml = buildSsmlTag(phoneme, customTts);
+  if (config.provider === 'elevenlabs') {
+    return `elevenlabs:${config.elevenLabsVoiceId}:${phoneme.id}:${ssml}`;
+  }
+  if (config.provider === 'azure') {
+    return `azure:${config.azureRegion}:${config.azureVoiceName}:${phoneme.id}:${ssml}`;
+  }
+  if (config.provider === 'google') {
+    return `google:${config.googleVoiceName}:${phoneme.id}:${ssml}`;
+  }
+  return `browser:${phoneme.id}:${ssml}`;
+}
+
+export function hasActiveProKey(config: AudioEngineConfig): boolean {
+  if (config.provider === 'elevenlabs') return config.elevenLabsApiKey.trim().length > 0;
+  if (config.provider === 'azure') {
+    return config.azureApiKey.trim().length > 0 && config.azureRegion.trim().length > 0;
+  }
+  if (config.provider === 'google') return config.googleApiKey.trim().length > 0;
+  return false;
+}
+
+class PhonicsAudioEngineImpl {
+  private voices: SpeechSynthesisVoice[] = [];
+  private listeners = new Set<(voices: SpeechSynthesisVoice[]) => void>();
+  private initialized = false;
+
+  init(): void {
+    if (this.initialized || typeof window === 'undefined') return;
+    this.initialized = true;
+    if ('speechSynthesis' in window) {
+      const refresh = () => {
+        const loaded = window.speechSynthesis.getVoices();
+        if (loaded.length > 0) {
+          this.voices = loaded;
+          this.listeners.forEach((cb) => cb(loaded));
+        }
+      };
+      refresh();
+      window.speechSynthesis.onvoiceschanged = refresh;
+      // Fallback poll in case browser populates voices asynchronously right after load
+      setTimeout(refresh, 250);
+      setTimeout(refresh, 1000);
+    }
+  }
+
+  getVoices(): SpeechSynthesisVoice[] {
+    this.init();
+    if (this.voices.length === 0 && typeof window !== 'undefined' && 'speechSynthesis' in window) {
+      this.voices = window.speechSynthesis.getVoices();
+    }
+    return this.voices;
+  }
+
+  subscribeVoices(cb: (voices: SpeechSynthesisVoice[]) => void): () => void {
+    this.init();
+    this.listeners.add(cb);
+    if (this.voices.length > 0) cb(this.voices);
+    return () => {
+      this.listeners.delete(cb);
+    };
+  }
+
+  pickBestVoice(preferredURI?: string): SpeechSynthesisVoice | null {
+    const voices = this.getVoices();
+    if (voices.length === 0) return null;
+
+    if (preferredURI) {
+      const exact = voices.find((v) => v.voiceURI === preferredURI);
+      if (exact) return exact;
+    }
+
+    for (const pattern of PREFERRED_VOICE_PATTERNS) {
+      const match = voices.find((v) => pattern.test(v.name) || pattern.test(v.lang));
+      if (match) return match;
+    }
+
+    const english = voices.find((v) => v.lang.toLowerCase().startsWith('en'));
+    return english || voices[0];
+  }
+
+  speakWithBrowserTTS(
+    text: string,
+    options?: {
+      voiceURI?: string;
+      rate?: number;
+      pitch?: number;
+    }
+  ): Promise<void> {
+    return new Promise((resolve) => {
+      if (typeof window === 'undefined' || !('speechSynthesis' in window)) {
+        resolve();
+        return;
+      }
+      stopAllSpeech();
+
+      const utterance = new SpeechSynthesisUtterance(text);
+      const voice = this.pickBestVoice(options?.voiceURI);
+      if (voice) {
+        utterance.voice = voice;
+        utterance.lang = voice.lang || 'en-US';
+      } else {
+        utterance.lang = 'en-US';
+      }
+      utterance.rate = options?.rate ?? 0.9;
+      utterance.pitch = options?.pitch ?? 1.05;
+      utterance.volume = 1;
+
+      let settled = false;
+      const done = () => {
+        if (!settled) {
+          settled = true;
+          resolve();
+        }
+      };
+
+      utterance.onend = done;
+      utterance.onerror = done;
+
+      // Safety timeout so sequences never hang if browser synthesis stalls
+      const safety = setTimeout(done, 2500);
+      utterance.onend = () => {
+        clearTimeout(safety);
+        done();
+      };
+      utterance.onerror = () => {
+        clearTimeout(safety);
+        done();
+      };
+
+      window.speechSynthesis.speak(utterance);
+    });
+  }
+
+  async synthesizeProMp3(
+    phoneme: Phoneme,
+    config: AudioEngineConfig,
+    customTts?: string
+  ): Promise<Blob> {
+    const cacheKey = getCacheKeyForPhoneme(phoneme, config, customTts);
+    const memHit = memoryBlobCache.get(cacheKey);
+    if (memHit) return memHit;
+
+    const idbHit = await getCachedBlobFromIDB(cacheKey);
+    if (idbHit) {
+      memoryBlobCache.set(cacheKey, idbHit);
+      return idbHit;
+    }
+
+    let blob: Blob;
+
+    if (config.provider === 'elevenlabs') {
+      if (!config.elevenLabsApiKey.trim()) {
+        throw new Error('Please add your ElevenLabs API key in Audio Settings.');
+      }
+      const voiceId = config.elevenLabsVoiceId.trim() || '21m00Tcm4TlvDq8ikWAM';
+      const ssmlText = buildSsmlTag(phoneme, customTts);
+      const resp = await fetch(
+        `https://api.elevenlabs.io/v1/text-to-speech/${encodeURIComponent(voiceId)}?output_format=mp3_44100_128`,
+        {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'xi-api-key': config.elevenLabsApiKey.trim(),
+          },
+          body: JSON.stringify({
+            text: ssmlText,
+            model_id: 'eleven_flash_v2',
+            voice_settings: {
+              stability: 0.65,
+              similarity_boost: 0.75,
+            },
+          }),
+        }
+      );
+      if (!resp.ok) {
+        const msg = await resp.text().catch(() => resp.statusText);
+        throw new Error(`ElevenLabs error (${resp.status}): ${msg.slice(0, 140)}`);
+      }
+      blob = await resp.blob();
+    } else if (config.provider === 'azure') {
+      if (!config.azureApiKey.trim() || !config.azureRegion.trim()) {
+        throw new Error('Please enter both your Azure Speech API key and region.');
+      }
+      const ssmlDoc = buildFullSsmlDocument(phoneme, {
+        customFallback: customTts,
+        azureVoice: config.azureVoiceName.trim() || 'en-US-AnaNeural',
+      });
+      const resp = await fetch(
+        `https://${encodeURIComponent(config.azureRegion.trim())}.tts.speech.microsoft.com/cognitiveservices/v1`,
+        {
+          method: 'POST',
+          headers: {
+            'Ocp-Apim-Subscription-Key': config.azureApiKey.trim(),
+            'Content-Type': 'application/ssml+xml',
+            'X-Microsoft-OutputFormat': 'audio-24khz-48kbitrate-mono-mp3',
+          },
+          body: ssmlDoc,
+        }
+      );
+      if (!resp.ok) {
+        const msg = await resp.text().catch(() => resp.statusText);
+        throw new Error(`Azure Speech error (${resp.status}): ${msg.slice(0, 140)}`);
+      }
+      blob = await resp.blob();
+    } else if (config.provider === 'google') {
+      if (!config.googleApiKey.trim()) {
+        throw new Error('Please add your Google Cloud TTS API key in Audio Settings.');
+      }
+      const ssmlDoc = buildFullSsmlDocument(phoneme, { customFallback: customTts });
+      const voiceName = config.googleVoiceName.trim() || 'en-US-Neural2-F';
+      const resp = await fetch(
+        `https://texttospeech.googleapis.com/v1/text:synthesize?key=${encodeURIComponent(
+          config.googleApiKey.trim()
+        )}`,
+        {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            input: { ssml: ssmlDoc },
+            voice: {
+              languageCode: 'en-US',
+              name: voiceName,
+            },
+            audioConfig: {
+              audioEncoding: 'MP3',
+              speakingRate: config.speechRate,
+            },
+          }),
+        }
+      );
+      if (!resp.ok) {
+        const msg = await resp.text().catch(() => resp.statusText);
+        throw new Error(`Google Cloud TTS error (${resp.status}): ${msg.slice(0, 140)}`);
+      }
+      const data = (await resp.json()) as { audioContent?: string };
+      if (!data.audioContent) {
+        throw new Error('Google Cloud TTS returned empty audio content.');
+      }
+      const binary = atob(data.audioContent);
+      const bytes = new Uint8Array(binary.length);
+      for (let i = 0; i < binary.length; i += 1) {
+        bytes[i] = binary.charCodeAt(i);
+      }
+      blob = new Blob([bytes], { type: 'audio/mpeg' });
+    } else {
+      throw new Error('Select ElevenLabs, Azure Speech, or Google Cloud TTS to synthesize MP3 audio.');
+    }
+
+    memoryBlobCache.set(cacheKey, blob);
+    await putCachedBlobInIDB(cacheKey, blob);
+    return blob;
+  }
+
+  playBlob(blob: Blob): Promise<void> {
+    return new Promise((resolve) => {
+      stopAllSpeech();
+      const url = URL.createObjectURL(blob);
+      const audio = new Audio(url);
+      currentObjectUrl = url;
+      currentAudioElement = audio;
+
+      const finish = () => {
+        if (currentObjectUrl === url) {
+          URL.revokeObjectURL(url);
+          currentObjectUrl = null;
+        }
+        if (currentAudioElement === audio) {
+          currentAudioElement = null;
+        }
+        resolve();
+      };
+
+      audio.onended = finish;
+      audio.onerror = finish;
+      audio.play().catch(finish);
+    });
+  }
+
+  async speakPhoneme(
+    phoneme: Phoneme,
+    config: AudioEngineConfig,
+    customTts?: string
+  ): Promise<{ usedPro: boolean; error?: string }> {
+    const respelling = (customTts ?? phoneme.ttsRespelling).trim() || phoneme.ttsRespelling;
+
+    if (config.provider !== 'browser' && hasActiveProKey(config)) {
+      try {
+        const blob = await this.synthesizeProMp3(phoneme, config, customTts);
+        await this.playBlob(blob);
+        return { usedPro: true };
+      } catch (err) {
+        // Fallback gracefully to browser TTS if Pro API errors, while surfacing the error message
+        await this.speakWithBrowserTTS(respelling, {
+          voiceURI: config.browserVoiceURI,
+          rate: config.speechRate,
+          pitch: 1.06,
+        });
+        return {
+          usedPro: false,
+          error: err instanceof Error ? err.message : 'Pro audio failed; played browser voice.',
+        };
+      }
+    }
+
+    await this.speakWithBrowserTTS(respelling, {
+      voiceURI: config.browserVoiceURI,
+      rate: config.speechRate,
+      pitch: 1.06,
+    });
+    return { usedPro: false };
+  }
+
+  async speakWord(word: string, config: AudioEngineConfig): Promise<void> {
+    await this.speakWithBrowserTTS(word, {
+      voiceURI: config.browserVoiceURI,
+      rate: Math.max(0.8, Math.min(1.05, config.speechRate)),
+      pitch: 1.04,
+    });
+  }
+}
+
+export const PhonicsAudioEngine = new PhonicsAudioEngineImpl();
