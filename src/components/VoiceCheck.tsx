@@ -4,7 +4,9 @@ import {
   AudioEngineConfig,
   PhonicsAudioEngine,
   SgAccent,
+  getCachedBlobFromIDB,
   getSgPick,
+  putCachedBlobInIDB,
   setSgPick,
   sgClipUrl,
 } from '../audio/PhonicsAudioEngine';
@@ -19,6 +21,21 @@ type Manifest = { accents: Record<SgAccent, Record<string, Take[]>> };
 type Mark = { verdict?: 'right' | 'wrong'; note?: string; spelling?: string };
 
 const MARKS_KEY = 'sg_voice_marks_v2';
+const REF_PREFIX = 'ref:';
+
+// Reference clips the teacher loads from her own computer. They are kept in this browser only,
+// never shipped with the site (the reference audio is someone else's copyrighted work).
+const REF_FILE: Record<string, string> = {
+  'short-a': 'a-short', 'short-e': 'e-short', 'short-i': 'i-short', 'short-o': 'o-short', 'short-u': 'u-short',
+  schwa: 'schwa', 'long-a': 'a-long', 'long-e': 'e-long', 'long-i': 'i-long', 'long-o': 'o-long',
+  'long-oo': 'oo-long', 'short-oo': 'oo-short', 'ow-ou': 'ow', 'oi-oy': 'oi', 'r-ar': 'ar', 'r-or': 'or',
+  'r-er': 'er', 'r-ear': 'ear', 'r-air': 'air', 'cons-f': 'f', 'cons-h': 'h', 'cons-l': 'l', 'cons-m': 'm',
+  'cons-n': 'n', 'cons-r': 'r', 'cons-s': 's', 'cons-v': 'v', 'cons-w': 'w', 'cons-y': 'y', 'cons-z': 'z',
+  'stop-b': 'b', 'stop-ck': 'k', 'stop-d': 'd', 'stop-g': 'g', 'stop-j': 'j', 'stop-p': 'p', 'stop-t': 't',
+  'digraph-ch': 'ch', 'digraph-sh': 'sh', 'digraph-th-quiet': 'th', 'digraph-th-voiced': 'th_v',
+  'digraph-ng': 'ng', 'digraph-zh': 'zh', 'extra-qu': 'qu', 'extra-x': 'x',
+};
+const REF_NAMES = Array.from(new Set(Object.values(REF_FILE)));
 
 function loadMarks(): Record<string, Mark> {
   try {
@@ -48,6 +65,27 @@ export function VoiceCheck({
   const [marks, setMarks] = useState<Record<string, Mark>>(loadMarks);
   const [, bump] = useState(0);
   const [copied, setCopied] = useState(false);
+  const [refs, setRefs] = useState<Record<string, Blob>>({});
+
+  useEffect(() => {
+    Promise.all(REF_NAMES.map(async (n) => [n, await getCachedBlobFromIDB(REF_PREFIX + n)] as const)).then((pairs) =>
+      setRefs(Object.fromEntries(pairs.filter(([, b]) => b)) as Record<string, Blob>)
+    );
+  }, []);
+
+  const loadRefs = async (files: FileList | null) => {
+    if (!files) return;
+    const next: Record<string, Blob> = { ...refs };
+    for (const f of Array.from(files)) {
+      const name = f.name.replace(/\.[^.]+$/, '');
+      if (!REF_NAMES.includes(name)) continue;
+      next[name] = f;
+      await putCachedBlobInIDB(REF_PREFIX + name, f);
+    }
+    setRefs(next);
+  };
+
+  const refCount = Object.keys(refs).length;
 
   useEffect(() => {
     fetch(`${import.meta.env.BASE_URL}voices/manifest.json`)
@@ -127,6 +165,23 @@ export function VoiceCheck({
           {copied ? 'Copied' : 'Copy my review'}
         </button>
       </div>
+      <div className="flex flex-wrap items-center gap-3 rounded-xl border border-slate-200 bg-slate-50 p-3 text-sm">
+        <label className="cursor-pointer rounded-lg border border-slate-300 bg-white px-3 py-2 font-bold min-h-11 inline-flex items-center">
+          {refCount ? 'Reload ReadingCraft clips' : 'Load ReadingCraft clips from my computer'}
+          <input
+            type="file"
+            accept="audio/*"
+            multiple
+            className="sr-only"
+            onChange={(e) => loadRefs(e.target.files)}
+          />
+        </label>
+        <span className="text-slate-600">
+          {refCount
+            ? `${refCount} reference clips loaded. They stay in this browser only and are not part of this site.`
+            : 'Select all the .mp3 files in your ReadingCraft folder (a-short.mp3, b.mp3…). They stay on your computer.'}
+        </span>
+      </div>
       <p className="text-sm text-slate-600">
         Each take shows the model, the voice and the spelling it was given. Mark it right or wrong, say what is wrong,
         and type a better spelling to try. A spelling between slashes, like <code>/ææ/</code>, means the sound was typed in directly instead of letters. <b>Use</b> makes the whole app play that take.
@@ -144,6 +199,15 @@ export function VoiceCheck({
                 <span className="text-slate-600">
                   /{p.ipa}/ as in {p.emoji} {p.exampleWord}
                 </span>
+                {refs[REF_FILE[p.id]] && (
+                  <button
+                    type="button"
+                    onClick={() => PhonicsAudioEngine.playBlob(refs[REF_FILE[p.id]])}
+                    className="rounded-lg border border-indigo-300 bg-indigo-50 px-3 py-2 text-sm font-bold text-indigo-900 min-h-11"
+                  >
+                    ▶ ReadingCraft
+                  </button>
+                )}
               </div>
               <div className="mt-3 space-y-2">
                 {takesFor(p.id).map((t) => {

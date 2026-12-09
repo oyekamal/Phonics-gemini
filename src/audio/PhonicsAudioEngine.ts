@@ -98,7 +98,7 @@ function openAudioDB(): Promise<IDBDatabase | null> {
   });
 }
 
-async function getCachedBlobFromIDB(key: string): Promise<Blob | null> {
+export async function getCachedBlobFromIDB(key: string): Promise<Blob | null> {
   const db = await openAudioDB();
   if (!db) return null;
   return new Promise((resolve) => {
@@ -114,7 +114,7 @@ async function getCachedBlobFromIDB(key: string): Promise<Blob | null> {
   });
 }
 
-async function putCachedBlobInIDB(key: string, blob: Blob): Promise<void> {
+export async function putCachedBlobInIDB(key: string, blob: Blob): Promise<void> {
   const db = await openAudioDB();
   if (!db) return;
   return new Promise((resolve) => {
