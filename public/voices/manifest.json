@@ -891,6 +891,408 @@
      "text": "/zzz/",
      "kind": "spell"
     }
+   ],
+   "long-a": [
+    {
+     "n": 1,
+     "voice": "parler-slow",
+     "text": "aay",
+     "kind": "char"
+    },
+    {
+     "n": 2,
+     "voice": "parler-teacher",
+     "text": "aay",
+     "kind": "char"
+    },
+    {
+     "n": 3,
+     "voice": "parler-slow",
+     "text": "ay",
+     "kind": "char"
+    }
+   ],
+   "long-e": [
+    {
+     "n": 1,
+     "voice": "parler-teacher",
+     "text": "eee",
+     "kind": "char"
+    },
+    {
+     "n": 2,
+     "voice": "parler-slow",
+     "text": "eee",
+     "kind": "char"
+    },
+    {
+     "n": 3,
+     "voice": "parler-slow",
+     "text": "ee",
+     "kind": "char"
+    }
+   ],
+   "long-i": [
+    {
+     "n": 1,
+     "voice": "parler-teacher",
+     "text": "igh",
+     "kind": "char"
+    },
+    {
+     "n": 2,
+     "voice": "parler-teacher",
+     "text": "eye",
+     "kind": "char"
+    },
+    {
+     "n": 3,
+     "voice": "parler-slow",
+     "text": "igh",
+     "kind": "char"
+    }
+   ],
+   "long-o": [
+    {
+     "n": 1,
+     "voice": "parler-teacher",
+     "text": "oh",
+     "kind": "char"
+    },
+    {
+     "n": 2,
+     "voice": "parler-slow",
+     "text": "oah",
+     "kind": "char"
+    },
+    {
+     "n": 3,
+     "voice": "parler-teacher",
+     "text": "oah",
+     "kind": "char"
+    }
+   ],
+   "long-oo": [
+    {
+     "n": 1,
+     "voice": "parler-teacher",
+     "text": "ooo",
+     "kind": "char"
+    },
+    {
+     "n": 2,
+     "voice": "parler-slow",
+     "text": "oo",
+     "kind": "char"
+    },
+    {
+     "n": 3,
+     "voice": "parler-slow",
+     "text": "ooo",
+     "kind": "char"
+    }
+   ],
+   "short-oo": [
+    {
+     "n": 1,
+     "voice": "parler-teacher",
+     "text": "good",
+     "kind": "char"
+    },
+    {
+     "n": 2,
+     "voice": "parler-slow",
+     "text": "good",
+     "kind": "char"
+    },
+    {
+     "n": 3,
+     "voice": "parler-slow",
+     "text": "uuh",
+     "kind": "char"
+    }
+   ],
+   "ow-ou": [
+    {
+     "n": 1,
+     "voice": "parler-slow",
+     "text": "ow",
+     "kind": "char"
+    },
+    {
+     "n": 2,
+     "voice": "parler-teacher",
+     "text": "ow",
+     "kind": "char"
+    },
+    {
+     "n": 3,
+     "voice": "parler-slow",
+     "text": "oww",
+     "kind": "char"
+    }
+   ],
+   "oi-oy": [
+    {
+     "n": 1,
+     "voice": "parler-teacher",
+     "text": "oy",
+     "kind": "char"
+    },
+    {
+     "n": 2,
+     "voice": "parler-teacher",
+     "text": "oyy",
+     "kind": "char"
+    },
+    {
+     "n": 3,
+     "voice": "parler-slow",
+     "text": "oy",
+     "kind": "char"
+    }
+   ],
+   "r-ar": [
+    {
+     "n": 1,
+     "voice": "parler-slow",
+     "text": "ar",
+     "kind": "char"
+    },
+    {
+     "n": 2,
+     "voice": "parler-slow",
+     "text": "ah",
+     "kind": "char"
+    },
+    {
+     "n": 3,
+     "voice": "parler-teacher",
+     "text": "ahh",
+     "kind": "char"
+    }
+   ],
+   "r-or": [
+    {
+     "n": 1,
+     "voice": "parler-teacher",
+     "text": "or",
+     "kind": "char"
+    },
+    {
+     "n": 2,
+     "voice": "parler-teacher",
+     "text": "aw",
+     "kind": "char"
+    },
+    {
+     "n": 3,
+     "voice": "parler-slow",
+     "text": "or",
+     "kind": "char"
+    }
+   ],
+   "r-er": [
+    {
+     "n": 1,
+     "voice": "parler-teacher",
+     "text": "err",
+     "kind": "char"
+    },
+    {
+     "n": 2,
+     "voice": "parler-teacher",
+     "text": "urrr",
+     "kind": "char"
+    },
+    {
+     "n": 3,
+     "voice": "parler-slow",
+     "text": "urrr",
+     "kind": "char"
+    }
+   ],
+   "r-ear": [
+    {
+     "n": 1,
+     "voice": "parler-teacher",
+     "text": "eer",
+     "kind": "char"
+    },
+    {
+     "n": 2,
+     "voice": "parler-slow",
+     "text": "eer",
+     "kind": "char"
+    }
+   ],
+   "r-air": [
+    {
+     "n": 1,
+     "voice": "parler-slow",
+     "text": "air",
+     "kind": "char"
+    },
+    {
+     "n": 2,
+     "voice": "parler-teacher",
+     "text": "air",
+     "kind": "char"
+    }
+   ],
+   "digraph-ch": [
+    {
+     "n": 1,
+     "voice": "parler-teacher",
+     "text": "chuh",
+     "kind": "char"
+    },
+    {
+     "n": 2,
+     "voice": "parler-teacher",
+     "text": "tch",
+     "kind": "char"
+    },
+    {
+     "n": 3,
+     "voice": "parler-slow",
+     "text": "tch",
+     "kind": "char"
+    }
+   ],
+   "digraph-sh": [
+    {
+     "n": 1,
+     "voice": "parler-slow",
+     "text": "shhhh",
+     "kind": "char"
+    },
+    {
+     "n": 2,
+     "voice": "parler-teacher",
+     "text": "shhh",
+     "kind": "char"
+    },
+    {
+     "n": 3,
+     "voice": "parler-slow",
+     "text": "shhh",
+     "kind": "char"
+    }
+   ],
+   "digraph-th-quiet": [
+    {
+     "n": 1,
+     "voice": "parler-slow",
+     "text": "thuh",
+     "kind": "char"
+    },
+    {
+     "n": 2,
+     "voice": "parler-teacher",
+     "text": "thuh",
+     "kind": "char"
+    },
+    {
+     "n": 3,
+     "voice": "parler-teacher",
+     "text": "ththth",
+     "kind": "char"
+    }
+   ],
+   "digraph-th-voiced": [
+    {
+     "n": 1,
+     "voice": "parler-teacher",
+     "text": "ththth",
+     "kind": "char"
+    },
+    {
+     "n": 2,
+     "voice": "parler-teacher",
+     "text": "thuh",
+     "kind": "char"
+    },
+    {
+     "n": 3,
+     "voice": "parler-slow",
+     "text": "theh",
+     "kind": "char"
+    }
+   ],
+   "digraph-ng": [
+    {
+     "n": 1,
+     "voice": "parler-slow",
+     "text": "ing",
+     "kind": "char"
+    },
+    {
+     "n": 2,
+     "voice": "parler-teacher",
+     "text": "nggg",
+     "kind": "char"
+    },
+    {
+     "n": 3,
+     "voice": "parler-slow",
+     "text": "nggg",
+     "kind": "char"
+    }
+   ],
+   "digraph-zh": [
+    {
+     "n": 1,
+     "voice": "parler-teacher",
+     "text": "zhuh",
+     "kind": "char"
+    },
+    {
+     "n": 2,
+     "voice": "parler-slow",
+     "text": "zhuh",
+     "kind": "char"
+    },
+    {
+     "n": 3,
+     "voice": "parler-slow",
+     "text": "zhhh",
+     "kind": "char"
+    }
+   ],
+   "schwa": [
+    {
+     "n": 1,
+     "voice": "parler-slow",
+     "text": "uh.",
+     "kind": "char"
+    },
+    {
+     "n": 2,
+     "voice": "parler-teacher",
+     "text": "uh.",
+     "kind": "char"
+    }
+   ],
+   "aw-au": [
+    {
+     "n": 1,
+     "voice": "parler-teacher",
+     "text": "or",
+     "kind": "char"
+    },
+    {
+     "n": 2,
+     "voice": "parler-teacher",
+     "text": "aw",
+     "kind": "char"
+    },
+    {
+     "n": 3,
+     "voice": "parler-slow",
+     "text": "or",
+     "kind": "char"
+    }
    ]
   },
   "us": {
@@ -1782,6 +2184,706 @@
      "voice": "af_sarah",
      "text": "/zzz/",
      "kind": "spell"
+    }
+   ],
+   "long-a": [
+    {
+     "n": 1,
+     "voice": "af_heart",
+     "text": "/eɪeɪ/",
+     "kind": "spell"
+    },
+    {
+     "n": 2,
+     "voice": "af_heart",
+     "text": "/eɪ/",
+     "kind": "spell"
+    },
+    {
+     "n": 3,
+     "voice": "ref:kokoro af_river",
+     "text": "ay",
+     "kind": "char"
+    },
+    {
+     "n": 4,
+     "voice": "parler-slow",
+     "text": "aay",
+     "kind": "char"
+    },
+    {
+     "n": 5,
+     "voice": "af_sarah",
+     "text": "/eɪ/",
+     "kind": "spell"
+    },
+    {
+     "n": 6,
+     "voice": "parler-slow",
+     "text": "ay",
+     "kind": "char"
+    }
+   ],
+   "long-e": [
+    {
+     "n": 1,
+     "voice": "parler-teacher",
+     "text": "eee",
+     "kind": "char"
+    },
+    {
+     "n": 2,
+     "voice": "ref:kokoro af_river",
+     "text": "eee",
+     "kind": "char"
+    },
+    {
+     "n": 3,
+     "voice": "parler-teacher",
+     "text": "ee",
+     "kind": "char"
+    },
+    {
+     "n": 4,
+     "voice": "ref:kokoro af_river",
+     "text": "ee",
+     "kind": "char"
+    }
+   ],
+   "long-i": [
+    {
+     "n": 1,
+     "voice": "ref:kokoro af_river",
+     "text": "eye",
+     "kind": "char"
+    },
+    {
+     "n": 2,
+     "voice": "parler-slow",
+     "text": "igh",
+     "kind": "char"
+    },
+    {
+     "n": 3,
+     "voice": "parler-slow",
+     "text": "eye",
+     "kind": "char"
+    },
+    {
+     "n": 4,
+     "voice": "af_heart",
+     "text": "/aɪ/",
+     "kind": "spell"
+    },
+    {
+     "n": 5,
+     "voice": "ref:kokoro af_river",
+     "text": "igh",
+     "kind": "char"
+    },
+    {
+     "n": 6,
+     "voice": "af_river",
+     "text": "/aɪ/",
+     "kind": "spell"
+    }
+   ],
+   "long-o": [
+    {
+     "n": 1,
+     "voice": "ref:kokoro af_river",
+     "text": "oah",
+     "kind": "char"
+    },
+    {
+     "n": 2,
+     "voice": "ref:kokoro af_heart",
+     "text": "oah",
+     "kind": "char"
+    },
+    {
+     "n": 3,
+     "voice": "af_river",
+     "text": "oh",
+     "kind": "spell"
+    },
+    {
+     "n": 4,
+     "voice": "ref:kokoro af_heart",
+     "text": "oh",
+     "kind": "char"
+    }
+   ],
+   "long-oo": [
+    {
+     "n": 1,
+     "voice": "af_heart",
+     "text": "/uː/",
+     "kind": "spell"
+    },
+    {
+     "n": 2,
+     "voice": "ref:kokoro af_river",
+     "text": "ooo",
+     "kind": "char"
+    },
+    {
+     "n": 3,
+     "voice": "af_nicole",
+     "text": "oo",
+     "kind": "spell"
+    },
+    {
+     "n": 4,
+     "voice": "ref:kokoro af_heart",
+     "text": "oo",
+     "kind": "char"
+    },
+    {
+     "n": 5,
+     "voice": "af_nicole",
+     "text": "/uː/",
+     "kind": "spell"
+    },
+    {
+     "n": 6,
+     "voice": "ref:kokoro af_heart",
+     "text": "ooo",
+     "kind": "char"
+    }
+   ],
+   "short-oo": [
+    {
+     "n": 1,
+     "voice": "af_bella",
+     "text": "/ʊ/",
+     "kind": "spell"
+    },
+    {
+     "n": 2,
+     "voice": "af_river",
+     "text": "good",
+     "kind": "spell"
+    },
+    {
+     "n": 3,
+     "voice": "parler-slow",
+     "text": "uuh",
+     "kind": "char"
+    },
+    {
+     "n": 4,
+     "voice": "parler-slow",
+     "text": "good",
+     "kind": "char"
+    },
+    {
+     "n": 5,
+     "voice": "af_heart",
+     "text": "/ʊ/",
+     "kind": "spell"
+    },
+    {
+     "n": 6,
+     "voice": "parler-teacher",
+     "text": "uuh",
+     "kind": "char"
+    }
+   ],
+   "ow-ou": [
+    {
+     "n": 1,
+     "voice": "af_river",
+     "text": "/aʊ/",
+     "kind": "spell"
+    },
+    {
+     "n": 2,
+     "voice": "parler-slow",
+     "text": "oww",
+     "kind": "char"
+    },
+    {
+     "n": 3,
+     "voice": "ref:kokoro af_river",
+     "text": "oww",
+     "kind": "char"
+    },
+    {
+     "n": 4,
+     "voice": "af_river",
+     "text": "ow",
+     "kind": "spell"
+    },
+    {
+     "n": 5,
+     "voice": "af_heart",
+     "text": "/aʊ/",
+     "kind": "spell"
+    },
+    {
+     "n": 6,
+     "voice": "ref:kokoro af_river",
+     "text": "ow",
+     "kind": "char"
+    }
+   ],
+   "oi-oy": [
+    {
+     "n": 1,
+     "voice": "af_sarah",
+     "text": "/ɔɪ/",
+     "kind": "spell"
+    },
+    {
+     "n": 2,
+     "voice": "parler-slow",
+     "text": "oy",
+     "kind": "char"
+    },
+    {
+     "n": 3,
+     "voice": "ref:kokoro af_river",
+     "text": "oy",
+     "kind": "char"
+    },
+    {
+     "n": 4,
+     "voice": "ref:kokoro af_heart",
+     "text": "oyy",
+     "kind": "char"
+    },
+    {
+     "n": 5,
+     "voice": "af_heart",
+     "text": "/ɔɪ/",
+     "kind": "spell"
+    },
+    {
+     "n": 6,
+     "voice": "ref:kokoro af_river",
+     "text": "oyy",
+     "kind": "char"
+    }
+   ],
+   "r-ar": [
+    {
+     "n": 1,
+     "voice": "parler-teacher",
+     "text": "ahr",
+     "kind": "char"
+    },
+    {
+     "n": 2,
+     "voice": "parler-slow",
+     "text": "arr",
+     "kind": "char"
+    },
+    {
+     "n": 3,
+     "voice": "af_river",
+     "text": "arr",
+     "kind": "spell"
+    },
+    {
+     "n": 4,
+     "voice": "ref:kokoro af_heart",
+     "text": "ar",
+     "kind": "char"
+    },
+    {
+     "n": 5,
+     "voice": "parler-teacher",
+     "text": "ar",
+     "kind": "char"
+    },
+    {
+     "n": 6,
+     "voice": "ref:kokoro af_river",
+     "text": "ahr",
+     "kind": "char"
+    }
+   ],
+   "r-or": [
+    {
+     "n": 1,
+     "voice": "ref:kokoro af_river",
+     "text": "or",
+     "kind": "char"
+    },
+    {
+     "n": 2,
+     "voice": "af_river",
+     "text": "orr",
+     "kind": "spell"
+    },
+    {
+     "n": 3,
+     "voice": "af_river",
+     "text": "/ɔɹ/",
+     "kind": "spell"
+    },
+    {
+     "n": 4,
+     "voice": "parler-teacher",
+     "text": "or",
+     "kind": "char"
+    },
+    {
+     "n": 5,
+     "voice": "parler-slow",
+     "text": "awr",
+     "kind": "char"
+    },
+    {
+     "n": 6,
+     "voice": "parler-teacher",
+     "text": "orr",
+     "kind": "char"
+    }
+   ],
+   "r-er": [
+    {
+     "n": 1,
+     "voice": "parler-teacher",
+     "text": "urrr",
+     "kind": "char"
+    },
+    {
+     "n": 2,
+     "voice": "af_river",
+     "text": "urr",
+     "kind": "spell"
+    },
+    {
+     "n": 3,
+     "voice": "ref:kokoro af_river",
+     "text": "urrr",
+     "kind": "char"
+    },
+    {
+     "n": 4,
+     "voice": "af_river",
+     "text": "err",
+     "kind": "spell"
+    },
+    {
+     "n": 5,
+     "voice": "af_sarah",
+     "text": "err",
+     "kind": "spell"
+    }
+   ],
+   "r-ear": [
+    {
+     "n": 1,
+     "voice": "ref:kokoro af_river",
+     "text": "eer",
+     "kind": "char"
+    },
+    {
+     "n": 2,
+     "voice": "ref:kokoro af_heart",
+     "text": "eer",
+     "kind": "char"
+    },
+    {
+     "n": 3,
+     "voice": "af_heart",
+     "text": "/ɪɹ/",
+     "kind": "spell"
+    },
+    {
+     "n": 4,
+     "voice": "af_sarah",
+     "text": "/ɪɹ/",
+     "kind": "spell"
+    }
+   ],
+   "r-air": [
+    {
+     "n": 1,
+     "voice": "parler-teacher",
+     "text": "air",
+     "kind": "char"
+    },
+    {
+     "n": 2,
+     "voice": "af_heart",
+     "text": "/ɛɹ/",
+     "kind": "spell"
+    },
+    {
+     "n": 3,
+     "voice": "parler-slow",
+     "text": "air",
+     "kind": "char"
+    },
+    {
+     "n": 4,
+     "voice": "af_sarah",
+     "text": "/ɛɹ/",
+     "kind": "spell"
+    }
+   ],
+   "digraph-ch": [
+    {
+     "n": 1,
+     "voice": "ref:kokoro af_river",
+     "text": "chuh",
+     "kind": "char"
+    },
+    {
+     "n": 2,
+     "voice": "af_heart",
+     "text": "/tʃə/",
+     "kind": "spell"
+    },
+    {
+     "n": 3,
+     "voice": "ref:kokoro af_heart",
+     "text": "tch",
+     "kind": "char"
+    },
+    {
+     "n": 4,
+     "voice": "ref:kokoro af_river",
+     "text": "chuh",
+     "kind": "char"
+    },
+    {
+     "n": 5,
+     "voice": "af_nicole",
+     "text": "/tʃə/",
+     "kind": "spell"
+    },
+    {
+     "n": 6,
+     "voice": "af_sarah",
+     "text": "tch",
+     "kind": "spell"
+    }
+   ],
+   "digraph-sh": [
+    {
+     "n": 1,
+     "voice": "ref:kokoro af_river",
+     "text": "shhh",
+     "kind": "char"
+    },
+    {
+     "n": 2,
+     "voice": "af_nicole",
+     "text": "/ʃʃʃ/",
+     "kind": "spell"
+    },
+    {
+     "n": 3,
+     "voice": "af_nicole",
+     "text": "/ʃʃ/",
+     "kind": "spell"
+    },
+    {
+     "n": 4,
+     "voice": "ref:kokoro af_heart",
+     "text": "shhhh",
+     "kind": "char"
+    },
+    {
+     "n": 5,
+     "voice": "ref:kokoro af_river",
+     "text": "shhhh",
+     "kind": "char"
+    },
+    {
+     "n": 6,
+     "voice": "af_bella",
+     "text": "/ʃʃʃ/",
+     "kind": "spell"
+    }
+   ],
+   "digraph-th-quiet": [
+    {
+     "n": 1,
+     "voice": "af_heart",
+     "text": "/θə/",
+     "kind": "spell"
+    },
+    {
+     "n": 2,
+     "voice": "af_nicole",
+     "text": "/θə/",
+     "kind": "spell"
+    },
+    {
+     "n": 3,
+     "voice": "ref:kokoro af_heart",
+     "text": "thhh",
+     "kind": "char"
+    },
+    {
+     "n": 4,
+     "voice": "ref:kokoro af_heart",
+     "text": "thhh",
+     "kind": "char"
+    },
+    {
+     "n": 5,
+     "voice": "af_nicole",
+     "text": "/θθ/",
+     "kind": "spell"
+    },
+    {
+     "n": 6,
+     "voice": "parler-teacher",
+     "text": "ththth",
+     "kind": "char"
+    }
+   ],
+   "digraph-th-voiced": [
+    {
+     "n": 1,
+     "voice": "af_nicole",
+     "text": "/ðə/",
+     "kind": "spell"
+    },
+    {
+     "n": 2,
+     "voice": "parler-teacher",
+     "text": "ththth",
+     "kind": "char"
+    },
+    {
+     "n": 3,
+     "voice": "ref:kokoro af_heart",
+     "text": "thhh",
+     "kind": "char"
+    },
+    {
+     "n": 4,
+     "voice": "ref:kokoro af_heart",
+     "text": "ththth",
+     "kind": "char"
+    },
+    {
+     "n": 5,
+     "voice": "af_bella",
+     "text": "/ððð/",
+     "kind": "spell"
+    },
+    {
+     "n": 6,
+     "voice": "af_river",
+     "text": "/ðə/",
+     "kind": "spell"
+    }
+   ],
+   "digraph-ng": [
+    {
+     "n": 1,
+     "voice": "af_nicole",
+     "text": "ing",
+     "kind": "spell"
+    },
+    {
+     "n": 2,
+     "voice": "ref:kokoro af_river",
+     "text": "ing",
+     "kind": "char"
+    },
+    {
+     "n": 3,
+     "voice": "af_river",
+     "text": "/ŋŋŋ/",
+     "kind": "spell"
+    },
+    {
+     "n": 4,
+     "voice": "ref:kokoro af_heart",
+     "text": "nggg",
+     "kind": "char"
+    },
+    {
+     "n": 5,
+     "voice": "af_bella",
+     "text": "/ŋŋŋ/",
+     "kind": "spell"
+    },
+    {
+     "n": 6,
+     "voice": "ref:kokoro af_heart",
+     "text": "nggg",
+     "kind": "char"
+    }
+   ],
+   "digraph-zh": [
+    {
+     "n": 1,
+     "voice": "ref:kokoro af_river",
+     "text": "zhhh",
+     "kind": "char"
+    },
+    {
+     "n": 2,
+     "voice": "af_nicole",
+     "text": "/ʒʒʒ/",
+     "kind": "spell"
+    },
+    {
+     "n": 3,
+     "voice": "parler-teacher",
+     "text": "zhuh",
+     "kind": "char"
+    },
+    {
+     "n": 4,
+     "voice": "af_heart",
+     "text": "/ʒʒʒ/",
+     "kind": "spell"
+    },
+    {
+     "n": 5,
+     "voice": "ref:kokoro af_heart",
+     "text": "zhuh",
+     "kind": "char"
+    },
+    {
+     "n": 6,
+     "voice": "parler-slow",
+     "text": "zhhh",
+     "kind": "char"
+    }
+   ],
+   "schwa": [
+    {
+     "n": 1,
+     "voice": "af_sarah",
+     "text": "uh",
+     "kind": "spell"
+    },
+    {
+     "n": 2,
+     "voice": "af_river",
+     "text": "/ə/",
+     "kind": "spell"
+    },
+    {
+     "n": 3,
+     "voice": "af_heart",
+     "text": "uh",
+     "kind": "spell"
+    },
+    {
+     "n": 4,
+     "voice": "parler-teacher",
+     "text": "uh.",
+     "kind": "char"
+    },
+    {
+     "n": 5,
+     "voice": "ref:kokoro af_river",
+     "text": "uh.",
+     "kind": "char"
     }
    ]
   }
