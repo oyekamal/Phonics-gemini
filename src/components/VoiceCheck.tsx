@@ -16,11 +16,13 @@ interface Take {
   voice: string;
   text: string;
   kind: string;
+  model?: string;
+  g2p?: string;
 }
 type Manifest = { accents: Record<SgAccent, Record<string, Take[]>> };
 type Mark = { verdict?: 'right' | 'wrong'; note?: string; spelling?: string };
 
-const MARKS_KEY = 'sg_voice_marks_v2';
+const MARKS_KEY = 'sg_voice_marks_v3';
 const REF_PREFIX = 'ref:';
 
 // Reference clips the teacher loads from her own computer. They are kept in this browser only,
@@ -47,6 +49,7 @@ function loadMarks(): Record<string, Mark> {
 
 /** "bf_emma" -> Kokoro, "ref:kokoro bf_emma" -> Chatterbox, "parler-slow" -> Parler */
 export function describeTake(t: Take): { model: string; voice: string } {
+  if (t.model) return { model: t.model, voice: t.voice };
   if (t.voice.startsWith('ref:')) return { model: 'Chatterbox', voice: `tone of ${t.voice.split(' ').pop()}` };
   if (t.voice.startsWith('parler')) return { model: 'Parler-TTS', voice: t.voice.replace('parler-', '') + ' voice' };
   return { model: 'Kokoro', voice: t.voice };
@@ -65,6 +68,7 @@ export function VoiceCheck({
   const [marks, setMarks] = useState<Record<string, Mark>>(loadMarks);
   const [, bump] = useState(0);
   const [copied, setCopied] = useState(false);
+  const [modelFilter, setModelFilter] = useState('all');
   const [refs, setRefs] = useState<Record<string, Blob>>({});
 
   useEffect(() => {
@@ -105,6 +109,11 @@ export function VoiceCheck({
   };
 
   const takesFor = (id: string) => manifest?.accents[accent]?.[id] ?? [];
+  const models = Array.from(
+    new Set(Object.values(manifest?.accents[accent] ?? {}).flat().map((t) => describeTake(t).model))
+  ).sort();
+  const shownTakes = (id: string) =>
+    takesFor(id).filter((t) => modelFilter === 'all' || describeTake(t).model === modelFilter);
   const ready = PHONEMES.filter((p) => takesFor(p.id).length > 0);
   const missing = PHONEMES.filter((p) => takesFor(p.id).length === 0);
 
@@ -157,6 +166,21 @@ export function VoiceCheck({
             </button>
           ))}
         </div>
+        <label className="flex items-center gap-2 text-sm font-bold text-slate-700">
+          Model
+          <select
+            value={modelFilter}
+            onChange={(e) => setModelFilter(e.target.value)}
+            className="rounded-lg border border-slate-300 bg-white px-2 py-2 text-sm min-h-11"
+          >
+            <option value="all">All models</option>
+            {models.map((m) => (
+              <option key={m} value={m}>
+                {m}
+              </option>
+            ))}
+          </select>
+        </label>
         <button
           type="button"
           onClick={copyReview}
@@ -210,7 +234,7 @@ export function VoiceCheck({
                 )}
               </div>
               <div className="mt-3 space-y-2">
-                {takesFor(p.id).map((t) => {
+                {shownTakes(p.id).map((t) => {
                   const key = `${sKey}:${t.n}`;
                   const m = marks[key] || {};
                   const d = describeTake(t);
@@ -234,6 +258,7 @@ export function VoiceCheck({
                         <div className="font-bold text-slate-900">{d.model}</div>
                         <div className="text-slate-500">
                           {d.voice} · spelling <code className="rounded bg-slate-100 px-1 text-slate-900">{t.text}</code>
+                          {t.g2p && <span className="ml-1 text-xs text-slate-400">(model heard: {t.g2p})</span>}
                         </div>
                       </div>
                       <div className="flex gap-1">

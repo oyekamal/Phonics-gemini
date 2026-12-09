@@ -38,7 +38,7 @@ export const DEFAULT_AUDIO_CONFIG: AudioEngineConfig = {
 };
 
 // Sound Garden recorded voices: public/voices/<accent>/<phonemeId>/<take>.mp3
-export const SG_PICKS_KEY = 'sg_voice_picks_v1';
+export const SG_PICKS_KEY = 'sg_voice_picks_v2';
 
 export function getSgPick(accent: SgAccent, phonemeId: string): number {
   try {
