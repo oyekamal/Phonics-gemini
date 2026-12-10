@@ -137,7 +137,12 @@ export function VoiceCheck({
   const shownTakes = (id: string) =>
     takesFor(id)
       .filter((t) => modelFilter === 'all' || describeTake(t).model === modelFilter)
-      .sort((a, b) => (closestFirst ? (b.close ?? -1) - (a.close ?? -1) : a.n - b.n));
+      // newest rounds (n >= 101: fixes, n >= 201: sentence takes) stay on top so a review starts with them
+      .sort(
+        (a, b) =>
+          Number(b.n > 100) - Number(a.n > 100) ||
+          (closestFirst ? (b.close ?? -1) - (a.close ?? -1) : a.n - b.n)
+      );
   const ready = PHONEMES.filter((p) => takesFor(p.id).length > 0);
   const missing = PHONEMES.filter((p) => takesFor(p.id).length === 0);
 
@@ -300,6 +305,11 @@ export function VoiceCheck({
                       <div className="text-sm leading-tight">
                         <div className="font-bold text-slate-900">
                           {d.model}
+                          {t.n > 100 && (
+                            <span className="ml-2 rounded-full bg-amber-100 px-2 py-0.5 text-xs font-bold text-amber-800">
+                              {t.n > 200 ? 'In a sentence' : 'New fix'}
+                            </span>
+                          )}
                           {t.top && (
                             <span className="ml-2 rounded-full border border-emerald-500 px-2 py-0.5 text-xs font-bold text-emerald-700">
                               Closest

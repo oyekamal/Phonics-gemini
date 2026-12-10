@@ -222,6 +222,72 @@
      "g2p": "",
      "close": 24,
      "top": false
+    },
+    {
+     "n": 101,
+     "model": "Chatterbox",
+     "voice": "bf_emma ref",
+     "text": "aah",
+     "kind": "char",
+     "g2p": "",
+     "fix": "trim only",
+     "close": 41,
+     "top": false
+    },
+    {
+     "n": 102,
+     "model": "Chatterbox",
+     "voice": "bf_emma ref",
+     "text": "aa",
+     "kind": "char",
+     "g2p": "",
+     "fix": "trim only",
+     "close": 38,
+     "top": false
+    },
+    {
+     "n": 103,
+     "model": "Chatterbox",
+     "voice": "bf_emma ref",
+     "text": "aa",
+     "kind": "char",
+     "g2p": "",
+     "fix": "trim only",
+     "close": 34,
+     "top": false
+    },
+    {
+     "n": 104,
+     "model": "Chatterbox",
+     "voice": "bf_emma ref",
+     "text": "aah",
+     "kind": "char",
+     "g2p": "",
+     "fix": "trimmed trailing breath",
+     "close": 37,
+     "top": false
+    },
+    {
+     "n": 105,
+     "model": "Chatterbox",
+     "voice": "bf_emma ref",
+     "text": "aahh",
+     "kind": "char",
+     "g2p": "",
+     "fix": "trim only",
+     "close": 40,
+     "top": false
+    },
+    {
+     "n": 106,
+     "model": "Chatterbox",
+     "voice": "bf_emma ref",
+     "text": "aahh",
+     "kind": "char",
+     "g2p": "",
+     "fix": "trimmed trailing breath",
+     "close": 30,
+     "top": false
     }
    ],
    "short-e": [
@@ -2523,7 +2589,7 @@
      "kind": "char",
      "g2p": "",
      "close": 43,
-     "top": true
+     "top": false
     },
     {
      "n": 9,
@@ -2663,6 +2729,72 @@
      "kind": "char",
      "g2p": "",
      "close": 16,
+     "top": false
+    },
+    {
+     "n": 101,
+     "model": "Chatterbox",
+     "voice": "bf_emma ref",
+     "text": "uk",
+     "kind": "char",
+     "g2p": "",
+     "fix": "trimmed trailing breath",
+     "close": 42,
+     "top": false
+    },
+    {
+     "n": 102,
+     "model": "Chatterbox",
+     "voice": "bf_emma ref",
+     "text": "uhh",
+     "kind": "char",
+     "g2p": "",
+     "fix": "trimmed trailing breath",
+     "close": 45,
+     "top": true
+    },
+    {
+     "n": 103,
+     "model": "Chatterbox",
+     "voice": "bf_emma ref",
+     "text": "ook",
+     "kind": "char",
+     "g2p": "",
+     "fix": "trimmed trailing breath",
+     "close": 43,
+     "top": false
+    },
+    {
+     "n": 104,
+     "model": "Chatterbox",
+     "voice": "bf_emma ref",
+     "text": "oohk",
+     "kind": "char",
+     "g2p": "",
+     "fix": "trim only",
+     "close": 34,
+     "top": false
+    },
+    {
+     "n": 105,
+     "model": "Fish S2-Pro",
+     "voice": "bf_emma ref",
+     "text": "put",
+     "kind": "char",
+     "g2p": "",
+     "fix": "trimmed trailing breath",
+     "close": 23,
+     "top": false
+    },
+    {
+     "n": 106,
+     "model": "Chatterbox",
+     "voice": "bf_emma ref",
+     "text": "uhh",
+     "kind": "char",
+     "g2p": "",
+     "fix": "trimmed trailing breath",
+     "close": 39,
      "top": false
     }
    ],
@@ -4840,6 +4972,72 @@
      "g2p": "",
      "close": 11,
      "top": false
+    },
+    {
+     "n": 101,
+     "model": "CosyVoice3",
+     "voice": "bf_emma ref",
+     "text": "hah",
+     "kind": "char",
+     "g2p": "",
+     "fix": "cut the voiced vowel (kept only the breath)",
+     "close": 14,
+     "top": false
+    },
+    {
+     "n": 102,
+     "model": "CosyVoice3",
+     "voice": "bf_emma ref",
+     "text": "huh",
+     "kind": "char",
+     "g2p": "",
+     "fix": "cut the voiced vowel (kept only the breath)",
+     "close": 12,
+     "top": false
+    },
+    {
+     "n": 103,
+     "model": "Higgs Audio v2",
+     "voice": "scene: British female (no cloning)",
+     "text": "h.",
+     "kind": "char",
+     "g2p": "",
+     "fix": "trim only",
+     "close": 39,
+     "top": false
+    },
+    {
+     "n": 104,
+     "model": "Chatterbox",
+     "voice": "bf_emma ref",
+     "text": "hhh",
+     "kind": "char",
+     "g2p": "",
+     "fix": "cut the voiced vowel (kept only the breath)",
+     "close": 32,
+     "top": false
+    },
+    {
+     "n": 105,
+     "model": "Chatterbox",
+     "voice": "bf_emma ref",
+     "text": "hah",
+     "kind": "char",
+     "g2p": "",
+     "fix": "trim only",
+     "close": 30,
+     "top": false
+    },
+    {
+     "n": 106,
+     "model": "Higgs Audio v2",
+     "voice": "scene: British female (no cloning)",
+     "text": "h.",
+     "kind": "char",
+     "g2p": "",
+     "fix": "cut the voiced vowel (kept only the breath)",
+     "close": 17,
+     "top": false
     }
    ],
    "cons-l": [
@@ -5061,6 +5259,72 @@
      "kind": "char",
      "g2p": "",
      "close": 29,
+     "top": false
+    },
+    {
+     "n": 101,
+     "model": "Chatterbox",
+     "voice": "bf_emma ref",
+     "text": "al",
+     "kind": "char",
+     "g2p": "",
+     "fix": "trim only",
+     "close": 35,
+     "top": false
+    },
+    {
+     "n": 102,
+     "model": "Chatterbox",
+     "voice": "bf_emma ref",
+     "text": "al",
+     "kind": "char",
+     "g2p": "",
+     "fix": "trim only",
+     "close": 36,
+     "top": false
+    },
+    {
+     "n": 103,
+     "model": "Chatterbox",
+     "voice": "bf_emma ref",
+     "text": "ul",
+     "kind": "char",
+     "g2p": "",
+     "fix": "trim only",
+     "close": 35,
+     "top": false
+    },
+    {
+     "n": 104,
+     "model": "Fish S2-Pro",
+     "voice": "bf_emma ref",
+     "text": "al",
+     "kind": "char",
+     "g2p": "",
+     "fix": "trim only",
+     "close": 35,
+     "top": false
+    },
+    {
+     "n": 105,
+     "model": "Fish S2-Pro",
+     "voice": "bf_emma ref",
+     "text": "ell",
+     "kind": "char",
+     "g2p": "",
+     "fix": "trim only",
+     "close": 36,
+     "top": false
+    },
+    {
+     "n": 106,
+     "model": "F5-TTS",
+     "voice": "bf_emma ref",
+     "text": "uhl",
+     "kind": "char",
+     "g2p": "",
+     "fix": "trim only",
+     "close": 37,
      "top": false
     }
    ],
@@ -5627,7 +5891,7 @@
      "kind": "char",
      "g2p": "",
      "close": 41,
-     "top": true
+     "top": false
     },
     {
      "n": 13,
@@ -5727,6 +5991,72 @@
      "kind": "char",
      "g2p": "",
      "close": 32,
+     "top": false
+    },
+    {
+     "n": 101,
+     "model": "Higgs Audio v2",
+     "voice": "scene: British female (no cloning)",
+     "text": "rrr",
+     "kind": "char",
+     "g2p": "",
+     "fix": "trim only",
+     "close": 41,
+     "top": false
+    },
+    {
+     "n": 102,
+     "model": "Higgs Audio v2",
+     "voice": "scene: British female (no cloning)",
+     "text": "rrr",
+     "kind": "char",
+     "g2p": "",
+     "fix": "trim only",
+     "close": 39,
+     "top": false
+    },
+    {
+     "n": 103,
+     "model": "Higgs Audio v2",
+     "voice": "scene: British female (no cloning)",
+     "text": "rrr",
+     "kind": "char",
+     "g2p": "",
+     "fix": "trim only",
+     "close": 42,
+     "top": true
+    },
+    {
+     "n": 104,
+     "model": "Higgs Audio v2",
+     "voice": "scene: British female (no cloning)",
+     "text": "ar",
+     "kind": "char",
+     "g2p": "",
+     "fix": "trim only",
+     "close": 40,
+     "top": false
+    },
+    {
+     "n": 105,
+     "model": "Higgs Audio v2",
+     "voice": "scene: British female (no cloning)",
+     "text": "arr",
+     "kind": "char",
+     "g2p": "",
+     "fix": "trim only",
+     "close": 37,
+     "top": false
+    },
+    {
+     "n": 106,
+     "model": "Fish S2-Pro",
+     "voice": "bf_emma ref",
+     "text": "rrr",
+     "kind": "char",
+     "g2p": "",
+     "fix": "trim only",
+     "close": 39,
      "top": false
     }
    ],
@@ -6171,6 +6501,72 @@
      "kind": "char",
      "g2p": "",
      "close": 36,
+     "top": false
+    },
+    {
+     "n": 101,
+     "model": "Chatterbox",
+     "voice": "bf_emma ref",
+     "text": "vvvv",
+     "kind": "char",
+     "g2p": "",
+     "fix": "cut vowel (kept only the buzz)",
+     "close": 33,
+     "top": false
+    },
+    {
+     "n": 102,
+     "model": "Chatterbox",
+     "voice": "bf_emma ref",
+     "text": "vvvvv",
+     "kind": "char",
+     "g2p": "",
+     "fix": "cut vowel (kept only the buzz)",
+     "close": 23,
+     "top": false
+    },
+    {
+     "n": 103,
+     "model": "Chatterbox",
+     "voice": "bf_emma ref",
+     "text": "vvv",
+     "kind": "char",
+     "g2p": "",
+     "fix": "cut vowel (kept only the buzz)",
+     "close": 28,
+     "top": false
+    },
+    {
+     "n": 104,
+     "model": "Chatterbox",
+     "voice": "bf_emma ref",
+     "text": "vvvv",
+     "kind": "char",
+     "g2p": "",
+     "fix": "cut vowel (kept only the buzz)",
+     "close": 26,
+     "top": false
+    },
+    {
+     "n": 105,
+     "model": "Chatterbox",
+     "voice": "bf_emma ref",
+     "text": "vvv",
+     "kind": "char",
+     "g2p": "",
+     "fix": "cut vowel (kept only the buzz)",
+     "close": 29,
+     "top": false
+    },
+    {
+     "n": 106,
+     "model": "Chatterbox",
+     "voice": "bf_emma ref",
+     "text": "vvvvv",
+     "kind": "char",
+     "g2p": "",
+     "fix": "cut vowel (kept only the buzz)",
+     "close": 32,
      "top": false
     }
    ],
@@ -6837,6 +7233,72 @@
      "kind": "char",
      "g2p": "",
      "close": 26,
+     "top": false
+    },
+    {
+     "n": 101,
+     "model": "Chatterbox",
+     "voice": "bf_emma ref",
+     "text": "zzzzz",
+     "kind": "char",
+     "g2p": "",
+     "fix": "cut vowel (kept only the buzz)",
+     "close": 41,
+     "top": false
+    },
+    {
+     "n": 102,
+     "model": "Chatterbox",
+     "voice": "bf_emma ref",
+     "text": "zzzz",
+     "kind": "char",
+     "g2p": "",
+     "fix": "cut vowel (kept only the buzz)",
+     "close": 25,
+     "top": false
+    },
+    {
+     "n": 103,
+     "model": "Chatterbox",
+     "voice": "bf_emma ref",
+     "text": "zzzz",
+     "kind": "char",
+     "g2p": "",
+     "fix": "cut vowel (kept only the buzz)",
+     "close": 35,
+     "top": false
+    },
+    {
+     "n": 104,
+     "model": "Chatterbox",
+     "voice": "bf_emma ref",
+     "text": "zzzzz",
+     "kind": "char",
+     "g2p": "",
+     "fix": "cut vowel (kept only the buzz)",
+     "close": 41,
+     "top": false
+    },
+    {
+     "n": 105,
+     "model": "Higgs Audio v2",
+     "voice": "scene: British female (no cloning)",
+     "text": "zzz",
+     "kind": "char",
+     "g2p": "",
+     "fix": "cut vowel (kept only the buzz)",
+     "close": 31,
+     "top": false
+    },
+    {
+     "n": 106,
+     "model": "Chatterbox",
+     "voice": "bf_emma ref",
+     "text": "zzz",
+     "kind": "char",
+     "g2p": "",
+     "fix": "cut vowel (kept only the buzz)",
+     "close": 34,
      "top": false
     }
    ],
@@ -7807,7 +8269,7 @@
      "kind": "char",
      "g2p": "",
      "close": 41,
-     "top": true
+     "top": false
     },
     {
      "n": 9,
@@ -7877,7 +8339,7 @@
      "kind": "char",
      "g2p": "",
      "close": 40,
-     "top": true
+     "top": false
     },
     {
      "n": 16,
@@ -7947,6 +8409,72 @@
      "kind": "char",
      "g2p": "",
      "close": 38,
+     "top": false
+    },
+    {
+     "n": 101,
+     "model": "F5-TTS",
+     "voice": "bf_emma ref",
+     "text": "ja.",
+     "kind": "char",
+     "g2p": "",
+     "fix": "trim only",
+     "close": 37,
+     "top": false
+    },
+    {
+     "n": 102,
+     "model": "F5-TTS",
+     "voice": "bf_emma ref",
+     "text": "ja.",
+     "kind": "char",
+     "g2p": "",
+     "fix": "trim only",
+     "close": 43,
+     "top": false
+    },
+    {
+     "n": 103,
+     "model": "F5-TTS",
+     "voice": "bf_emma ref",
+     "text": "jah.",
+     "kind": "char",
+     "g2p": "",
+     "fix": "trimmed trailing breath",
+     "close": 46,
+     "top": true
+    },
+    {
+     "n": 104,
+     "model": "F5-TTS",
+     "voice": "bf_emma ref",
+     "text": "jah.",
+     "kind": "char",
+     "g2p": "",
+     "fix": "trimmed trailing breath",
+     "close": 47,
+     "top": true
+    },
+    {
+     "n": 105,
+     "model": "Chatterbox",
+     "voice": "bf_emma ref",
+     "text": "ja",
+     "kind": "char",
+     "g2p": "",
+     "fix": "trim only",
+     "close": 39,
+     "top": false
+    },
+    {
+     "n": 106,
+     "model": "Chatterbox",
+     "voice": "bf_emma ref",
+     "text": "jah",
+     "kind": "char",
+     "g2p": "",
+     "fix": "trim only",
+     "close": 37,
      "top": false
     }
    ],
@@ -8170,6 +8698,72 @@
      "g2p": "",
      "close": 31,
      "top": false
+    },
+    {
+     "n": 101,
+     "model": "Fish S2-Pro",
+     "voice": "bf_emma ref",
+     "text": "pah.",
+     "kind": "char",
+     "g2p": "",
+     "fix": "trim only",
+     "close": 34,
+     "top": false
+    },
+    {
+     "n": 102,
+     "model": "Fish S2-Pro",
+     "voice": "bf_emma ref",
+     "text": "pah.",
+     "kind": "char",
+     "g2p": "",
+     "fix": "trim only",
+     "close": 36,
+     "top": false
+    },
+    {
+     "n": 103,
+     "model": "Fish S2-Pro",
+     "voice": "bf_emma ref",
+     "text": "puh",
+     "kind": "char",
+     "g2p": "",
+     "fix": "trim only",
+     "close": 35,
+     "top": false
+    },
+    {
+     "n": 104,
+     "model": "Chatterbox",
+     "voice": "bf_emma ref",
+     "text": "pha",
+     "kind": "char",
+     "g2p": "",
+     "fix": "trim only",
+     "close": 30,
+     "top": false
+    },
+    {
+     "n": 105,
+     "model": "Chatterbox",
+     "voice": "bf_emma ref",
+     "text": "pah.",
+     "kind": "char",
+     "g2p": "",
+     "fix": "trim only",
+     "close": 33,
+     "top": false
+    },
+    {
+     "n": 106,
+     "model": "Chatterbox",
+     "voice": "bf_emma ref",
+     "text": "puh",
+     "kind": "char",
+     "g2p": "",
+     "fix": "trim only",
+     "close": 32,
+     "top": false
     }
    ],
    "stop-t": [
@@ -8392,6 +8986,72 @@
      "g2p": "",
      "close": 24,
      "top": false
+    },
+    {
+     "n": 101,
+     "model": "Fish S2-Pro",
+     "voice": "bf_emma ref",
+     "text": "t'",
+     "kind": "char",
+     "g2p": "",
+     "fix": "trimmed trailing breath",
+     "close": 18,
+     "top": false
+    },
+    {
+     "n": 102,
+     "model": "Fish S2-Pro",
+     "voice": "bf_emma ref",
+     "text": "tah.",
+     "kind": "char",
+     "g2p": "",
+     "fix": "trimmed trailing breath",
+     "close": 28,
+     "top": false
+    },
+    {
+     "n": 103,
+     "model": "Fish S2-Pro",
+     "voice": "bf_emma ref",
+     "text": "tah.",
+     "kind": "char",
+     "g2p": "",
+     "fix": "trimmed trailing breath",
+     "close": 29,
+     "top": false
+    },
+    {
+     "n": 104,
+     "model": "Chatterbox",
+     "voice": "bf_emma ref",
+     "text": "tuh",
+     "kind": "char",
+     "g2p": "",
+     "fix": "trimmed trailing breath",
+     "close": 19,
+     "top": false
+    },
+    {
+     "n": 105,
+     "model": "Chatterbox",
+     "voice": "bf_emma ref",
+     "text": "tuh.",
+     "kind": "char",
+     "g2p": "",
+     "fix": "trimmed trailing breath",
+     "close": 33,
+     "top": false
+    },
+    {
+     "n": 106,
+     "model": "Chatterbox",
+     "voice": "bf_emma ref",
+     "text": "tah.",
+     "kind": "char",
+     "g2p": "",
+     "fix": "trimmed trailing breath",
+     "close": 28,
+     "top": false
     }
    ],
    "digraph-ch": [
@@ -8543,7 +9203,7 @@
      "kind": "char",
      "g2p": "",
      "close": 41,
-     "top": true
+     "top": false
     },
     {
      "n": 16,
@@ -8613,6 +9273,72 @@
      "kind": "char",
      "g2p": "",
      "close": 31,
+     "top": false
+    },
+    {
+     "n": 101,
+     "model": "Fish S2-Pro",
+     "voice": "bf_emma ref",
+     "text": "tch",
+     "kind": "char",
+     "g2p": "",
+     "fix": "cut trailing breath/h after the vowel",
+     "close": 38,
+     "top": false
+    },
+    {
+     "n": 102,
+     "model": "Fish S2-Pro",
+     "voice": "bf_emma ref",
+     "text": "chuh",
+     "kind": "char",
+     "g2p": "",
+     "fix": "cut trailing breath/h after the vowel",
+     "close": 39,
+     "top": false
+    },
+    {
+     "n": 103,
+     "model": "Fish S2-Pro",
+     "voice": "bf_emma ref",
+     "text": "ch.",
+     "kind": "char",
+     "g2p": "",
+     "fix": "cut trailing breath/h after the vowel",
+     "close": 42,
+     "top": false
+    },
+    {
+     "n": 104,
+     "model": "Fish S2-Pro",
+     "voice": "bf_emma ref",
+     "text": "chuh",
+     "kind": "char",
+     "g2p": "",
+     "fix": "cut trailing breath/h after the vowel",
+     "close": 33,
+     "top": false
+    },
+    {
+     "n": 105,
+     "model": "Chatterbox",
+     "voice": "bf_emma ref",
+     "text": "tch",
+     "kind": "char",
+     "g2p": "",
+     "fix": "cut trailing breath/h after the vowel",
+     "close": 44,
+     "top": true
+    },
+    {
+     "n": 106,
+     "model": "Chatterbox",
+     "voice": "bf_emma ref",
+     "text": "tch",
+     "kind": "char",
+     "g2p": "",
+     "fix": "cut trailing breath/h after the vowel",
+     "close": 42,
      "top": false
     }
    ],
@@ -10168,6 +10894,72 @@
      "g2p": "",
      "close": 42,
      "top": true
+    },
+    {
+     "n": 101,
+     "model": "CosyVoice3",
+     "voice": "bf_emma ref",
+     "text": "ecks",
+     "kind": "char",
+     "g2p": "",
+     "fix": "cut leading vowel (kept k burst + s)",
+     "close": 33,
+     "top": false
+    },
+    {
+     "n": 102,
+     "model": "CosyVoice3",
+     "voice": "bf_emma ref",
+     "text": "ecks",
+     "kind": "char",
+     "g2p": "",
+     "fix": "cut leading vowel (kept k burst + s)",
+     "close": 33,
+     "top": false
+    },
+    {
+     "n": 103,
+     "model": "Fish S2-Pro",
+     "voice": "bf_emma ref",
+     "text": "ecks",
+     "kind": "char",
+     "g2p": "",
+     "fix": "cut leading vowel (kept k burst + s)",
+     "close": 34,
+     "top": false
+    },
+    {
+     "n": 104,
+     "model": "Chatterbox",
+     "voice": "bf_emma ref",
+     "text": "ecks",
+     "kind": "char",
+     "g2p": "",
+     "fix": "cut leading vowel (kept k burst + s)",
+     "close": 37,
+     "top": false
+    },
+    {
+     "n": 105,
+     "model": "CosyVoice3",
+     "voice": "bf_emma ref",
+     "text": "ecks",
+     "kind": "char",
+     "g2p": "",
+     "fix": "cut leading vowel (kept k burst + s)",
+     "close": 33,
+     "top": false
+    },
+    {
+     "n": 106,
+     "model": "Fish S2-Pro",
+     "voice": "bf_emma ref",
+     "text": "ecks",
+     "kind": "char",
+     "g2p": "",
+     "fix": "cut leading vowel (kept k burst + s)",
+     "close": 33,
+     "top": false
     }
    ]
   },
