@@ -4,9 +4,9 @@ import {
   AudioEngineConfig,
   PhonicsAudioEngine,
   REF_FILE,
+  fetchLocalClip,
   REF_PREFIX,
   SgAccent,
-  getCachedBlobFromIDB,
   getSgPick,
   putCachedBlobInIDB,
   setSgPick,
@@ -69,38 +69,33 @@ export function VoiceCheck({
   const [localRefs, setLocalRefs] = useState<Record<string, Blob>>({});
 
   useEffect(() => {
-    // Saved in this browser, or (on a local copy of the site only) served beside it in rc/.
-    const fromLocalFolder = async (n: string) => {
-      try {
-        const r = await fetch(`${import.meta.env.BASE_URL}rc/${n}.mp3`);
-        return r.ok && (r.headers.get('content-type') || '').includes('audio') ? await r.blob() : null;
-      } catch {
-        return null;
-      }
-    };
-    Promise.all(
-      REF_NAMES.map(async (n) => [n, (await getCachedBlobFromIDB(REF_PREFIX + n)) || (await fromLocalFolder(n))] as const)
-    ).then((pairs) => setRefs(Object.fromEntries(pairs.filter(([, b]) => b)) as Record<string, Blob>));
-    // ponytail: extra comparison clips, only on a local copy that has rc/<source>-<id>.mp3 (never shipped publicly)
-    const names = LOCAL_SOURCES.flatMap(([key]) => Object.keys(REF_FILE).map((id) => `${key}-${id}`));
-    Promise.all(names.map(async (n) => [n, await fromLocalFolder(n)] as const)).then((pairs) =>
-      setLocalRefs(Object.fromEntries(pairs.filter(([, b]) => b)) as Record<string, Blob>)
-    );
+    // Saved in this browser (loaded below), or served beside a local copy in rc/.
+    const load = async (names: string[]) =>
+      Object.fromEntries(
+        (await Promise.all(names.map(async (n) => [n, await fetchLocalClip(n)] as const))).filter(([, b]) => b)
+      ) as Record<string, Blob>;
+    load(REF_NAMES).then(setRefs);
+    load(LOCAL_SOURCES.flatMap(([key]) => Object.keys(REF_FILE).map((id) => `${key}-${id}`))).then(setLocalRefs);
   }, []);
 
   const loadRefs = async (files: FileList | null) => {
     if (!files) return;
     const next: Record<string, Blob> = { ...refs };
+    const nextLocal: Record<string, Blob> = { ...localRefs };
     for (const f of Array.from(files)) {
       const name = f.name.replace(/\.[^.]+$/, '');
-      if (!REF_NAMES.includes(name)) continue;
-      next[name] = f;
-      await putCachedBlobInIDB(REF_PREFIX + name, f);
+      const isRef = REF_NAMES.includes(name);
+      if (!isRef && !/^(human|jugnu)-/.test(name)) continue;
+      if (isRef) next[name] = f;
+      else nextLocal[name] = f;
+      await putCachedBlobInIDB(REF_PREFIX + name, f); // human-word-* too: the word player reads it from here
     }
     setRefs(next);
+    setLocalRefs(nextLocal);
   };
 
   const refCount = Object.keys(refs).length;
+  const localCount = Object.keys(localRefs).length;
 
   useEffect(() => {
     fetch(`${import.meta.env.BASE_URL}voices/manifest.json`)
@@ -213,7 +208,7 @@ export function VoiceCheck({
       </div>
       <div className="flex flex-wrap items-center gap-3 rounded-xl border border-slate-200 bg-slate-50 p-3 text-sm">
         <label className="cursor-pointer rounded-lg border border-slate-300 bg-white px-3 py-2 font-bold min-h-11 inline-flex items-center">
-          {refCount ? 'Reload ReadingCraft clips' : 'Load ReadingCraft clips from my computer'}
+          {refCount + localCount ? 'Reload comparison clips' : 'Load comparison clips from my computer'}
           <input
             type="file"
             accept="audio/*"
@@ -224,8 +219,8 @@ export function VoiceCheck({
         </label>
         <span className="text-slate-600">
           {refCount
-            ? `${refCount} reference clips loaded. They stay in this browser only and are not part of this site.`
-            : 'Select all the .mp3 files in your ReadingCraft folder (a-short.mp3, b.mp3…). They stay on your computer.'}
+            ? `${refCount} ReadingCraft and ${localCount} human/Jugnu clips loaded. They stay in this browser only and are not part of this site. Pick a source in Audio Settings to use them in every tab.`
+            : 'Open your comparison folder (rc), select all the .mp3 files (Ctrl+A) and open them. ReadingCraft, human teacher and Jugnu clips all work. They stay on your computer.'}
         </span>
       </div>
       <p className="text-sm text-slate-600">

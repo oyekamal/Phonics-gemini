@@ -192,6 +192,12 @@ export const AudioSettingsDrawer: React.FC<AudioSettingsDrawerProps> = ({
                 ))}
               </div>
             )}
+            {config.provider === 'soundgarden' && sources.length < 2 && (
+              <p className="mt-3 text-xs text-slate-500">
+                To compare with ReadingCraft, human teacher or Jugnu sounds, load those clips once in Voice Check
+                (they stay on your computer). Then pick them here.
+              </p>
+            )}
             {config.provider === 'soundgarden' && sources.length > 1 && (
               <div className="mt-3">
                 <span className="text-xs font-bold text-slate-600">Sounds from (to compare in every tab)</span>

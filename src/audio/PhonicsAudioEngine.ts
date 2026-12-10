@@ -86,18 +86,22 @@ export const REF_FILE: Record<string, string> = {
   'digraph-ng': 'ng', 'digraph-zh': 'zh', 'extra-qu': 'qu', 'extra-x': 'x',
 };
 
-const localClipCache = new Map<string, Blob | null>();
-// Fetch rc/<name>.mp3 beside a local copy; a dev server or Pages may answer with index.html, so check the type.
+const localClipCache = new Map<string, Blob>();
+// A comparison clip: loaded into this browser (Voice Check "Load comparison clips"), or rc/<name>.mp3 beside a
+// local copy. A dev server or Pages may answer a missing file with index.html, so check the type.
 export async function fetchLocalClip(name: string): Promise<Blob | null> {
-  if (localClipCache.has(name)) return localClipCache.get(name)!;
-  let blob: Blob | null = null;
-  try {
-    const r = await fetch(`${import.meta.env.BASE_URL}rc/${name}.mp3`);
-    if (r.ok && (r.headers.get('content-type') || '').includes('audio')) blob = await r.blob();
-  } catch {
-    blob = null;
+  const hit = localClipCache.get(name);
+  if (hit) return hit;
+  let blob = await getCachedBlobFromIDB(REF_PREFIX + name);
+  if (!blob) {
+    try {
+      const r = await fetch(`${import.meta.env.BASE_URL}rc/${name}.mp3`);
+      if (r.ok && (r.headers.get('content-type') || '').includes('audio')) blob = await r.blob();
+    } catch {
+      blob = null;
+    }
   }
-  localClipCache.set(name, blob);
+  if (blob) localClipCache.set(name, blob); // ponytail: misses are not cached, so clips loaded later are found
   return blob;
 }
 
@@ -105,7 +109,7 @@ export async function referenceClip(source: SgSource, phonemeId: string): Promis
   if (source === 'ours') return null;
   if (source === 'readingcraft') {
     const n = REF_FILE[phonemeId];
-    return n ? (await getCachedBlobFromIDB(REF_PREFIX + n)) || fetchLocalClip(n) : null;
+    return n ? fetchLocalClip(n) : null;
   }
   return fetchLocalClip(`${source}-${phonemeId}`);
 }
