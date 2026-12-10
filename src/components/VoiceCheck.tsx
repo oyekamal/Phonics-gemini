@@ -39,7 +39,11 @@ const REF_FILE: Record<string, string> = {
   'digraph-ch': 'ch', 'digraph-sh': 'sh', 'digraph-th-quiet': 'th', 'digraph-th-voiced': 'th_v',
   'digraph-ng': 'ng', 'digraph-zh': 'zh', 'extra-qu': 'qu', 'extra-x': 'x',
 };
-const REF_NAMES = Array.from(new Set(Object.values(REF_FILE)));
+const LOCAL_SOURCES: [string, string][] = [
+  ['human', 'Human teacher'],
+  ['jugnu', 'Jugnu now'],
+];
+const REF_NAMES =Array.from(new Set(Object.values(REF_FILE)));
 
 function loadMarks(): Record<string, Mark> {
   try {
@@ -73,6 +77,7 @@ export function VoiceCheck({
   const [modelFilter, setModelFilter] = useState('all');
   const [closestFirst, setClosestFirst] = useState(true);
   const [refs, setRefs] = useState<Record<string, Blob>>({});
+  const [localRefs, setLocalRefs] = useState<Record<string, Blob>>({});
 
   useEffect(() => {
     // Saved in this browser, or (on a local copy of the site only) served beside it in rc/.
@@ -87,6 +92,11 @@ export function VoiceCheck({
     Promise.all(
       REF_NAMES.map(async (n) => [n, (await getCachedBlobFromIDB(REF_PREFIX + n)) || (await fromLocalFolder(n))] as const)
     ).then((pairs) => setRefs(Object.fromEntries(pairs.filter(([, b]) => b)) as Record<string, Blob>));
+    // ponytail: extra comparison clips, only on a local copy that has rc/<source>-<id>.mp3 (never shipped publicly)
+    const names = LOCAL_SOURCES.flatMap(([key]) => Object.keys(REF_FILE).map((id) => `${key}-${id}`));
+    Promise.all(names.map(async (n) => [n, await fromLocalFolder(n)] as const)).then((pairs) =>
+      setLocalRefs(Object.fromEntries(pairs.filter(([, b]) => b)) as Record<string, Blob>)
+    );
   }, []);
 
   const loadRefs = async (files: FileList | null) => {
@@ -252,6 +262,18 @@ export function VoiceCheck({
                   >
                     ▶ ReadingCraft (reference)
                   </button>
+                )}
+                {LOCAL_SOURCES.map(([key, label]) =>
+                  localRefs[`${key}-${p.id}`] ? (
+                    <button
+                      key={key}
+                      type="button"
+                      onClick={() => PhonicsAudioEngine.playBlob(localRefs[`${key}-${p.id}`])}
+                      className="rounded-xl border-2 border-slate-400 bg-white px-4 py-2 text-sm font-bold text-slate-700 hover:bg-slate-100 min-h-11"
+                    >
+                      ▶ {label}
+                    </button>
+                  ) : null
                 )}
               </div>
               <div className="mt-3 space-y-2">
