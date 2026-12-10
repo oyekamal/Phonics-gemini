@@ -318,6 +318,36 @@
      "close": 30,
      "len_err": 0.0,
      "top": false
+    },
+    {
+     "n": 203,
+     "id": "fc53729e",
+     "voice": "bf_emma ref",
+     "text": "Say it with me: aah.",
+     "kind": "carrier",
+     "model": "Chatterbox",
+     "g2p": "",
+     "template": "T4",
+     "spelling": "aah",
+     "dur": 0.392,
+     "close": 39,
+     "len_err": 0.0,
+     "top": false
+    },
+    {
+     "n": 204,
+     "id": "b547906f",
+     "voice": "Kyutai built-in VCTK p225",
+     "text": "Say it with me: aah.",
+     "kind": "carrier",
+     "model": "Kyutai TTS",
+     "g2p": "",
+     "template": "T4",
+     "spelling": "aah",
+     "dur": 0.633,
+     "close": 33,
+     "len_err": 0.133,
+     "top": false
     }
    ],
    "short-e": [
@@ -459,7 +489,7 @@
      "kind": "char",
      "g2p": "",
      "close": 44,
-     "top": true
+     "top": false
     },
     {
      "n": 15,
@@ -569,6 +599,36 @@
      "dur": 0.254,
      "close": 40,
      "len_err": -0.046,
+     "top": false
+    },
+    {
+     "n": 203,
+     "id": "05785bcd",
+     "voice": "bf_emma ref",
+     "text": "For example, in the word \"egg\", the first sound is eh.",
+     "kind": "carrier",
+     "model": "Chatterbox",
+     "g2p": "",
+     "template": "T2",
+     "spelling": "eh",
+     "dur": 0.332,
+     "close": 45,
+     "len_err": 0.0,
+     "top": true
+    },
+    {
+     "n": 204,
+     "id": "6081aa18",
+     "voice": "Kyutai built-in VCTK p225",
+     "text": "Say it with me: eh.",
+     "kind": "carrier",
+     "model": "Kyutai TTS",
+     "g2p": "",
+     "template": "T4",
+     "spelling": "eh",
+     "dur": 0.527,
+     "close": 36,
+     "len_err": 0.027,
      "top": false
     }
    ],
@@ -681,7 +741,7 @@
      "kind": "char",
      "g2p": "",
      "close": 42,
-     "top": true
+     "top": false
     },
     {
      "n": 12,
@@ -822,6 +882,21 @@
      "close": 40,
      "len_err": -0.115,
      "top": false
+    },
+    {
+     "n": 203,
+     "id": "fde68ebb",
+     "voice": "bf_emma ref",
+     "text": "Say it with me: ih.",
+     "kind": "carrier",
+     "model": "Chatterbox",
+     "g2p": "",
+     "template": "T4",
+     "spelling": "ih",
+     "dur": 0.252,
+     "close": 48,
+     "len_err": -0.048,
+     "top": true
     }
    ],
    "short-o": [
@@ -1074,6 +1149,36 @@
      "close": 40,
      "len_err": -0.096,
      "top": false
+    },
+    {
+     "n": 203,
+     "id": "ad56a3b7",
+     "voice": "bf_emma ref",
+     "text": "For example, in the word \"orange\", the first sound is aw.",
+     "kind": "carrier",
+     "model": "Chatterbox",
+     "g2p": "",
+     "template": "T2",
+     "spelling": "aw",
+     "dur": 0.325,
+     "close": 40,
+     "len_err": 0.0,
+     "top": false
+    },
+    {
+     "n": 204,
+     "id": "2f3c5e60",
+     "voice": "Kyutai built-in VCTK p225",
+     "text": "For example, in the word \"orange\", the first sound is aw.",
+     "kind": "carrier",
+     "model": "Kyutai TTS",
+     "g2p": "",
+     "template": "T2",
+     "spelling": "aw",
+     "dur": 0.513,
+     "close": 39,
+     "len_err": 0.013,
+     "top": false
     }
    ],
    "short-u": [
@@ -1325,6 +1430,21 @@
      "dur": 0.347,
      "close": 42,
      "len_err": 0.0,
+     "top": false
+    },
+    {
+     "n": 203,
+     "id": "d2489bd7",
+     "voice": "bf_emma ref",
+     "text": "Say it with me: uh.",
+     "kind": "carrier",
+     "model": "Chatterbox",
+     "g2p": "",
+     "template": "T4",
+     "spelling": "uh",
+     "dur": 0.312,
+     "close": 45,
+     "len_err": 0.0,
      "top": true
     }
    ],
@@ -1397,7 +1517,7 @@
      "kind": "char",
      "g2p": "",
      "close": 45,
-     "top": true
+     "top": false
     },
     {
      "n": 8,
@@ -1576,6 +1696,36 @@
      "spelling": "uh",
      "dur": 0.3,
      "close": 43,
+     "len_err": 0.0,
+     "top": false
+    },
+    {
+     "n": 203,
+     "id": "ea665fa1",
+     "voice": "bf_emma ref",
+     "text": "For example, in the word \"about\", the first sound is uh.",
+     "kind": "carrier",
+     "model": "Chatterbox",
+     "g2p": "",
+     "template": "T2",
+     "spelling": "uh",
+     "dur": 0.292,
+     "close": 47,
+     "len_err": -0.008,
+     "top": true
+    },
+    {
+     "n": 204,
+     "id": "d03b9a9f",
+     "voice": "Kyutai built-in VCTK p225",
+     "text": "Say it with me: uh.",
+     "kind": "carrier",
+     "model": "Kyutai TTS",
+     "g2p": "",
+     "template": "T4",
+     "spelling": "uh",
+     "dur": 0.407,
+     "close": 39,
      "len_err": 0.0,
      "top": false
     }
@@ -1799,6 +1949,36 @@
      "kind": "char",
      "g2p": "",
      "close": 16,
+     "top": false
+    },
+    {
+     "n": 201,
+     "id": "3e469a99",
+     "voice": "bf_emma ref",
+     "text": "For example, in the word \"acorn\", the first sound is ay.",
+     "kind": "carrier",
+     "model": "Chatterbox",
+     "g2p": "",
+     "template": "T2",
+     "spelling": "ay",
+     "dur": 0.459,
+     "close": 39,
+     "len_err": -0.016,
+     "top": false
+    },
+    {
+     "n": 202,
+     "id": "c4a5db60",
+     "voice": "Kyutai built-in VCTK p225",
+     "text": "Say it with me: ay.",
+     "kind": "carrier",
+     "model": "Kyutai TTS",
+     "g2p": "",
+     "template": "T4",
+     "spelling": "ay",
+     "dur": 0.5,
+     "close": 38,
+     "len_err": 0.0,
      "top": false
     }
    ],
@@ -2037,6 +2217,21 @@
      "close": 47,
      "len_err": 0.0,
      "top": true
+    },
+    {
+     "n": 202,
+     "id": "334101c9",
+     "voice": "bf_emma ref",
+     "text": "Say it with me: ee.",
+     "kind": "carrier",
+     "model": "Chatterbox",
+     "g2p": "",
+     "template": "T4",
+     "spelling": "ee",
+     "dur": 0.372,
+     "close": 36,
+     "len_err": -0.13,
+     "top": false
     }
    ],
    "long-i": [
@@ -2148,7 +2343,7 @@
      "kind": "char",
      "g2p": "",
      "close": 47,
-     "top": true
+     "top": false
     },
     {
      "n": 12,
@@ -2274,6 +2469,21 @@
      "close": 46,
      "len_err": -0.092,
      "top": false
+    },
+    {
+     "n": 202,
+     "id": "ac45546a",
+     "voice": "Kyutai built-in VCTK p225",
+     "text": "For example, in the word \"ice\", the first sound is eye.",
+     "kind": "carrier",
+     "model": "Kyutai TTS",
+     "g2p": "",
+     "template": "T2",
+     "spelling": "eye",
+     "dur": 0.613,
+     "close": 48,
+     "len_err": 0.0,
+     "top": true
     }
    ],
    "long-o": [
@@ -2511,6 +2721,21 @@
      "close": 47,
      "len_err": -0.06,
      "top": true
+    },
+    {
+     "n": 202,
+     "id": "46d065a6",
+     "voice": "Kyutai built-in VCTK p225",
+     "text": "Say it with me: oh.",
+     "kind": "carrier",
+     "model": "Kyutai TTS",
+     "g2p": "",
+     "template": "T4",
+     "spelling": "oh",
+     "dur": 0.48,
+     "close": 27,
+     "len_err": -0.04,
+     "top": false
     }
    ],
    "long-oo": [
@@ -2522,7 +2747,7 @@
      "kind": "spell",
      "g2p": "ˈuː",
      "close": 47,
-     "top": true
+     "top": false
     },
     {
      "n": 2,
@@ -2747,6 +2972,36 @@
      "dur": 0.539,
      "close": 44,
      "len_err": -0.003,
+     "top": false
+    },
+    {
+     "n": 202,
+     "id": "590bf306",
+     "voice": "Kyutai built-in VCTK p225",
+     "text": "For example, in the word \"ooze\", the first sound is oo.",
+     "kind": "carrier",
+     "model": "Kyutai TTS",
+     "g2p": "",
+     "template": "T2",
+     "spelling": "oo",
+     "dur": 0.607,
+     "close": 49,
+     "len_err": 0.0,
+     "top": true
+    },
+    {
+     "n": 203,
+     "id": "5342c535",
+     "voice": "bf_emma ref",
+     "text": "For example, in the word \"ooze\", the first sound is oo.",
+     "kind": "carrier",
+     "model": "Chatterbox",
+     "g2p": "",
+     "template": "T2",
+     "spelling": "oo",
+     "dur": 0.399,
+     "close": 35,
+     "len_err": -0.143,
      "top": false
     }
    ],
@@ -3065,7 +3320,37 @@
      "dur": 0.26,
      "close": 47,
      "len_err": -0.04,
+     "top": false
+    },
+    {
+     "n": 203,
+     "id": "c4f39ad1",
+     "voice": "bf_emma ref",
+     "text": "For example, in the word \"book\", the middle sound is uuh.",
+     "kind": "carrier",
+     "model": "Chatterbox",
+     "g2p": "",
+     "template": "T2",
+     "spelling": "uuh",
+     "dur": 0.259,
+     "close": 49,
+     "len_err": -0.041,
      "top": true
+    },
+    {
+     "n": 204,
+     "id": "4f3dce00",
+     "voice": "Kyutai built-in VCTK p225",
+     "text": "For example, in the word \"book\", the middle sound is uuh.",
+     "kind": "carrier",
+     "model": "Kyutai TTS",
+     "g2p": "",
+     "template": "T2",
+     "spelling": "uuh",
+     "dur": 0.353,
+     "close": 45,
+     "len_err": 0.0,
+     "top": false
     }
    ],
    "aw-au": [
@@ -3256,6 +3541,32 @@
      "template": "T4",
      "spelling": "aw",
      "dur": 0.512,
+     "len_err": 0.0
+    },
+    {
+     "n": 202,
+     "id": "cc1cc876",
+     "voice": "bf_emma ref",
+     "text": "Say it with me: aw.",
+     "kind": "carrier",
+     "model": "Chatterbox",
+     "g2p": "",
+     "template": "T4",
+     "spelling": "aw",
+     "dur": 0.492,
+     "len_err": 0.0
+    },
+    {
+     "n": 203,
+     "id": "3fd5d501",
+     "voice": "Kyutai built-in VCTK p225",
+     "text": "Say it with me: aw.",
+     "kind": "carrier",
+     "model": "Kyutai TTS",
+     "g2p": "",
+     "template": "T4",
+     "spelling": "aw",
+     "dur": 0.533,
      "len_err": 0.0
     }
    ],
@@ -3494,6 +3805,21 @@
      "close": 46,
      "len_err": -0.028,
      "top": false
+    },
+    {
+     "n": 202,
+     "id": "ba16abc1",
+     "voice": "bf_emma ref",
+     "text": "Say it with me: ow.",
+     "kind": "carrier",
+     "model": "Chatterbox",
+     "g2p": "",
+     "template": "T4",
+     "spelling": "ow",
+     "dur": 0.345,
+     "close": 41,
+     "len_err": -0.15,
+     "top": false
     }
    ],
    "oi-oy": [
@@ -3635,7 +3961,7 @@
      "kind": "char",
      "g2p": "",
      "close": 50,
-     "top": true
+     "top": false
     },
     {
      "n": 15,
@@ -3745,6 +4071,36 @@
      "dur": 0.304,
      "close": 45,
      "len_err": -0.144,
+     "top": false
+    },
+    {
+     "n": 203,
+     "id": "735aded9",
+     "voice": "Kyutai built-in VCTK p225",
+     "text": "For example, in the word \"oil\", the first sound is oy.",
+     "kind": "carrier",
+     "model": "Kyutai TTS",
+     "g2p": "",
+     "template": "T2",
+     "spelling": "oy",
+     "dur": 0.5,
+     "close": 51,
+     "len_err": 0.0,
+     "top": true
+    },
+    {
+     "n": 204,
+     "id": "0bd56571",
+     "voice": "bf_emma ref",
+     "text": "Say it with me: oy.",
+     "kind": "carrier",
+     "model": "Chatterbox",
+     "g2p": "",
+     "template": "T4",
+     "spelling": "oy",
+     "dur": 0.352,
+     "close": 48,
+     "len_err": -0.096,
      "top": false
     }
    ],
@@ -3998,6 +4354,36 @@
      "close": 37,
      "len_err": -0.119,
      "top": false
+    },
+    {
+     "n": 203,
+     "id": "751bc612",
+     "voice": "bf_emma ref",
+     "text": "Say it with me: ar.",
+     "kind": "carrier",
+     "model": "Chatterbox",
+     "g2p": "",
+     "template": "T4",
+     "spelling": "ar",
+     "dur": 0.372,
+     "close": 41,
+     "len_err": -0.031,
+     "top": false
+    },
+    {
+     "n": 204,
+     "id": "2dfc6494",
+     "voice": "Kyutai built-in VCTK p225",
+     "text": "For example, in the word \"arm\", the first sound is ar.",
+     "kind": "carrier",
+     "model": "Kyutai TTS",
+     "g2p": "",
+     "template": "T2",
+     "spelling": "ar",
+     "dur": 0.613,
+     "close": 35,
+     "len_err": 0.053,
+     "top": false
     }
    ],
    "r-or": [
@@ -4249,6 +4635,36 @@
      "dur": 0.291,
      "close": 35,
      "len_err": -0.133,
+     "top": false
+    },
+    {
+     "n": 203,
+     "id": "4d5cbf24",
+     "voice": "Kyutai built-in VCTK p225",
+     "text": "Say it with me: or.",
+     "kind": "carrier",
+     "model": "Kyutai TTS",
+     "g2p": "",
+     "template": "T4",
+     "spelling": "or",
+     "dur": 0.533,
+     "close": 44,
+     "len_err": 0.0,
+     "top": false
+    },
+    {
+     "n": 204,
+     "id": "285aa1b3",
+     "voice": "bf_emma ref",
+     "text": "Say it with me: or.",
+     "kind": "carrier",
+     "model": "Chatterbox",
+     "g2p": "",
+     "template": "T4",
+     "spelling": "or",
+     "dur": 0.345,
+     "close": 40,
+     "len_err": -0.079,
      "top": false
     }
    ],
@@ -4502,6 +4918,36 @@
      "close": 43,
      "len_err": -0.064,
      "top": false
+    },
+    {
+     "n": 203,
+     "id": "0043e3ae",
+     "voice": "Kyutai built-in VCTK p225",
+     "text": "For example, in the word \"earth\", the first sound is err.",
+     "kind": "carrier",
+     "model": "Kyutai TTS",
+     "g2p": "",
+     "template": "T2",
+     "spelling": "err",
+     "dur": 0.64,
+     "close": 41,
+     "len_err": 0.017,
+     "top": false
+    },
+    {
+     "n": 204,
+     "id": "b59e5b4f",
+     "voice": "bf_emma ref",
+     "text": "Say it with me: err.",
+     "kind": "carrier",
+     "model": "Chatterbox",
+     "g2p": "",
+     "template": "T4",
+     "spelling": "err",
+     "dur": 0.385,
+     "close": 43,
+     "len_err": -0.063,
+     "top": false
     }
    ],
    "r-ear": [
@@ -4754,6 +5200,36 @@
      "close": 42,
      "len_err": -0.116,
      "top": false
+    },
+    {
+     "n": 203,
+     "id": "e715b9f6",
+     "voice": "Kyutai built-in VCTK p225",
+     "text": "Say it with me: eer.",
+     "kind": "carrier",
+     "model": "Kyutai TTS",
+     "g2p": "",
+     "template": "T4",
+     "spelling": "eer",
+     "dur": 0.447,
+     "close": 52,
+     "len_err": 0.0,
+     "top": false
+    },
+    {
+     "n": 204,
+     "id": "ebfa8376",
+     "voice": "bf_emma ref",
+     "text": "For example, in the word \"ear\", the first sound is eer.",
+     "kind": "carrier",
+     "model": "Chatterbox",
+     "g2p": "",
+     "template": "T2",
+     "spelling": "eer",
+     "dur": 0.372,
+     "close": 51,
+     "len_err": -0.031,
+     "top": false
     }
    ],
    "r-air": [
@@ -5005,6 +5481,36 @@
      "dur": 0.367,
      "close": 37,
      "len_err": -0.09,
+     "top": false
+    },
+    {
+     "n": 203,
+     "id": "f5ca2ae9",
+     "voice": "Kyutai built-in VCTK p225",
+     "text": "For example, in the word \"air\", the first sound is air.",
+     "kind": "carrier",
+     "model": "Kyutai TTS",
+     "g2p": "",
+     "template": "T2",
+     "spelling": "air",
+     "dur": 0.58,
+     "close": 41,
+     "len_err": 0.0,
+     "top": false
+    },
+    {
+     "n": 204,
+     "id": "6e6b74ab",
+     "voice": "bf_emma ref",
+     "text": "For example, in the word \"air\", the first sound is air.",
+     "kind": "carrier",
+     "model": "Chatterbox",
+     "g2p": "",
+     "template": "T2",
+     "spelling": "air",
+     "dur": 0.412,
+     "close": 41,
+     "len_err": -0.045,
      "top": false
     }
    ],
@@ -5546,6 +6052,21 @@
      "close": 39,
      "len_err": -0.123,
      "top": false
+    },
+    {
+     "n": 202,
+     "id": "91a81f3b",
+     "voice": "bf_emma ref",
+     "text": "Listen: hhhh.",
+     "kind": "carrier",
+     "model": "Chatterbox",
+     "g2p": "",
+     "template": "T3",
+     "spelling": "hhhh",
+     "dur": 0.332,
+     "close": 40,
+     "len_err": -0.068,
+     "top": false
     }
    ],
    "cons-l": [
@@ -5849,6 +6370,21 @@
      "close": 40,
      "len_err": -0.09,
      "top": false
+    },
+    {
+     "n": 202,
+     "id": "5076b032",
+     "voice": "Kyutai built-in VCTK p225",
+     "text": "For example, in the word \"leg\", the first sound is llll.",
+     "kind": "carrier",
+     "model": "Kyutai TTS",
+     "g2p": "",
+     "template": "T2",
+     "spelling": "llll",
+     "dur": 0.753,
+     "close": 42,
+     "len_err": 0.0,
+     "top": false
     }
    ],
    "cons-m": [
@@ -6070,6 +6606,21 @@
      "kind": "char",
      "g2p": "",
      "close": 34,
+     "top": false
+    },
+    {
+     "n": 201,
+     "id": "c32c7804",
+     "voice": "Kyutai built-in VCTK p225",
+     "text": "For example, in the word \"mat\", the first sound is mmmm.",
+     "kind": "carrier",
+     "model": "Kyutai TTS",
+     "g2p": "",
+     "template": "T2",
+     "spelling": "mmmm",
+     "dur": 0.813,
+     "close": 35,
+     "len_err": 0.013,
      "top": false
     }
    ],
@@ -6307,6 +6858,21 @@
      "dur": 0.513,
      "close": 35,
      "len_err": -0.137,
+     "top": false
+    },
+    {
+     "n": 202,
+     "id": "9c112f65",
+     "voice": "Kyutai built-in VCTK p225",
+     "text": "For example, in the word \"net\", the first sound is nnnn.",
+     "kind": "carrier",
+     "model": "Kyutai TTS",
+     "g2p": "",
+     "template": "T2",
+     "spelling": "nnnn",
+     "dur": 0.94,
+     "close": 37,
+     "len_err": 0.14,
      "top": false
     }
    ],
@@ -6611,6 +7177,36 @@
      "close": 40,
      "len_err": -0.13,
      "top": false
+    },
+    {
+     "n": 202,
+     "id": "5d807bf7",
+     "voice": "Kyutai built-in VCTK p225",
+     "text": "For example, in the word \"rat\", the first sound is rrrr.",
+     "kind": "carrier",
+     "model": "Kyutai TTS",
+     "g2p": "",
+     "template": "T2",
+     "spelling": "rrrr",
+     "dur": 0.7,
+     "close": 40,
+     "len_err": 0.0,
+     "top": false
+    },
+    {
+     "n": 203,
+     "id": "71cfe3f4",
+     "voice": "bf_emma ref",
+     "text": "Say it with me: rrrr.",
+     "kind": "carrier",
+     "model": "Chatterbox",
+     "g2p": "",
+     "template": "T4",
+     "spelling": "rrrr",
+     "dur": 0.692,
+     "close": 35,
+     "len_err": 0.0,
+     "top": false
     }
    ],
    "cons-s": [
@@ -6832,6 +7428,21 @@
      "kind": "char",
      "g2p": "",
      "close": 30,
+     "top": false
+    },
+    {
+     "n": 201,
+     "id": "d255df17",
+     "voice": "bf_emma ref",
+     "text": "Say it with me: ssss.",
+     "kind": "carrier",
+     "model": "Chatterbox",
+     "g2p": "",
+     "template": "T4",
+     "spelling": "ssss",
+     "dur": 0.599,
+     "close": 37,
+     "len_err": -0.051,
      "top": false
     }
    ],
@@ -7136,6 +7747,36 @@
      "close": 33,
      "len_err": -0.117,
      "top": false
+    },
+    {
+     "n": 202,
+     "id": "745a46d1",
+     "voice": "Kyutai built-in VCTK p225",
+     "text": "Listen: vvvv.",
+     "kind": "carrier",
+     "model": "Kyutai TTS",
+     "g2p": "",
+     "template": "T3",
+     "spelling": "vvvv",
+     "dur": 0.68,
+     "close": 40,
+     "len_err": 0.0,
+     "top": false
+    },
+    {
+     "n": 203,
+     "id": "99b8055e",
+     "voice": "bf_emma ref",
+     "text": "For example, in the word \"van\", the first sound is vvvv.",
+     "kind": "carrier",
+     "model": "Chatterbox",
+     "g2p": "",
+     "template": "T2",
+     "spelling": "vvvv",
+     "dur": 0.785,
+     "close": 38,
+     "len_err": 0.0,
+     "top": false
     }
    ],
    "cons-w": [
@@ -7387,6 +8028,36 @@
      "dur": 0.297,
      "close": 31,
      "len_err": -0.103,
+     "top": false
+    },
+    {
+     "n": 203,
+     "id": "4fd5f021",
+     "voice": "Kyutai built-in VCTK p225",
+     "text": "For example, in the word \"web\", the first sound is wuh.",
+     "kind": "carrier",
+     "model": "Kyutai TTS",
+     "g2p": "",
+     "template": "T2",
+     "spelling": "wuh",
+     "dur": 0.36,
+     "close": 38,
+     "len_err": -0.04,
+     "top": false
+    },
+    {
+     "n": 204,
+     "id": "6cf154bf",
+     "voice": "bf_emma ref",
+     "text": "Say it with me: wuh.",
+     "kind": "carrier",
+     "model": "Chatterbox",
+     "g2p": "",
+     "template": "T4",
+     "spelling": "wuh",
+     "dur": 0.412,
+     "close": 37,
+     "len_err": 0.0,
      "top": false
     }
    ],
@@ -7640,6 +8311,36 @@
      "close": 22,
      "len_err": -0.088,
      "top": false
+    },
+    {
+     "n": 203,
+     "id": "7d836f38",
+     "voice": "bf_emma ref",
+     "text": "For example, in the word \"yellow\", the first sound is yuh.",
+     "kind": "carrier",
+     "model": "Chatterbox",
+     "g2p": "",
+     "template": "T2",
+     "spelling": "yuh",
+     "dur": 0.305,
+     "close": 26,
+     "len_err": -0.095,
+     "top": false
+    },
+    {
+     "n": 204,
+     "id": "5d6b889a",
+     "voice": "Kyutai built-in VCTK p225",
+     "text": "Say it with me: yuh.",
+     "kind": "carrier",
+     "model": "Kyutai TTS",
+     "g2p": "",
+     "template": "T4",
+     "spelling": "yuh",
+     "dur": 0.34,
+     "close": 24,
+     "len_err": -0.06,
+     "top": false
     }
    ],
    "cons-z": [
@@ -7681,7 +8382,7 @@
      "kind": "char",
      "g2p": "",
      "close": 42,
-     "top": true
+     "top": false
     },
     {
      "n": 5,
@@ -7958,6 +8659,36 @@
      "close": 36,
      "len_err": -0.11,
      "top": false
+    },
+    {
+     "n": 203,
+     "id": "b739f30d",
+     "voice": "bf_emma ref",
+     "text": "Say it with me: zzz.",
+     "kind": "carrier",
+     "model": "Chatterbox",
+     "g2p": "",
+     "template": "T4",
+     "spelling": "zzz",
+     "dur": 0.672,
+     "close": 45,
+     "len_err": 0.0,
+     "top": true
+    },
+    {
+     "n": 204,
+     "id": "09b8c299",
+     "voice": "Kyutai built-in VCTK p225",
+     "text": "Listen: zzzz.",
+     "kind": "carrier",
+     "model": "Kyutai TTS",
+     "g2p": "",
+     "template": "T3",
+     "spelling": "zzzz",
+     "dur": 0.72,
+     "close": 37,
+     "len_err": 0.0,
+     "top": false
     }
    ],
    "stop-b": [
@@ -8210,6 +8941,36 @@
      "close": 35,
      "len_err": -0.028,
      "top": false
+    },
+    {
+     "n": 203,
+     "id": "c4c2fe28",
+     "voice": "Kyutai built-in VCTK p225",
+     "text": "Say it with me: buh.",
+     "kind": "carrier",
+     "model": "Kyutai TTS",
+     "g2p": "",
+     "template": "T4",
+     "spelling": "buh",
+     "dur": 0.393,
+     "close": 42,
+     "len_err": -0.007,
+     "top": false
+    },
+    {
+     "n": 204,
+     "id": "6a407ec7",
+     "voice": "bf_emma ref",
+     "text": "Say it with me: buh.",
+     "kind": "carrier",
+     "model": "Chatterbox",
+     "g2p": "",
+     "template": "T4",
+     "spelling": "buh",
+     "dur": 0.305,
+     "close": 35,
+     "len_err": -0.095,
+     "top": false
     }
    ],
    "stop-ck": [
@@ -8281,7 +9042,7 @@
      "kind": "char",
      "g2p": "",
      "close": 38,
-     "top": true
+     "top": false
     },
     {
      "n": 8,
@@ -8462,6 +9223,21 @@
      "close": 37,
      "len_err": -0.008,
      "top": false
+    },
+    {
+     "n": 203,
+     "id": "71c69f49",
+     "voice": "bf_emma ref",
+     "text": "For example, in the word \"cat\", the first sound is kuh.",
+     "kind": "carrier",
+     "model": "Chatterbox",
+     "g2p": "",
+     "template": "T2",
+     "spelling": "kuh",
+     "dur": 0.285,
+     "close": 39,
+     "len_err": -0.115,
+     "top": true
     }
    ],
    "stop-d": [
@@ -8714,6 +9490,21 @@
      "close": 33,
      "len_err": -0.103,
      "top": false
+    },
+    {
+     "n": 203,
+     "id": "baa51f03",
+     "voice": "bf_emma ref",
+     "text": "Say it with me: duh.",
+     "kind": "carrier",
+     "model": "Chatterbox",
+     "g2p": "",
+     "template": "T4",
+     "spelling": "duh",
+     "dur": 0.325,
+     "close": 35,
+     "len_err": -0.075,
+     "top": false
     }
    ],
    "stop-g": [
@@ -8735,7 +9526,7 @@
      "kind": "spell",
      "g2p": "ɡˈɑː",
      "close": 44,
-     "top": true
+     "top": false
     },
     {
      "n": 3,
@@ -8965,6 +9756,36 @@
      "dur": 0.297,
      "close": 42,
      "len_err": -0.103,
+     "top": false
+    },
+    {
+     "n": 203,
+     "id": "572e7f29",
+     "voice": "bf_emma ref",
+     "text": "For example, in the word \"goat\", the first sound is guh.",
+     "kind": "carrier",
+     "model": "Chatterbox",
+     "g2p": "",
+     "template": "T2",
+     "spelling": "guh",
+     "dur": 0.379,
+     "close": 50,
+     "len_err": -0.021,
+     "top": true
+    },
+    {
+     "n": 204,
+     "id": "48024213",
+     "voice": "Kyutai built-in VCTK p225",
+     "text": "For example, in the word \"goat\", the first sound is guh.",
+     "kind": "carrier",
+     "model": "Kyutai TTS",
+     "g2p": "",
+     "template": "T2",
+     "spelling": "guh",
+     "dur": 0.48,
+     "close": 35,
+     "len_err": 0.0,
      "top": false
     }
    ],
@@ -9220,7 +10041,7 @@
      "g2p": "",
      "fix": "trimmed trailing breath",
      "close": 46,
-     "top": true
+     "top": false
     },
     {
      "n": 104,
@@ -9283,6 +10104,36 @@
      "dur": 0.379,
      "close": 39,
      "len_err": -0.021,
+     "top": false
+    },
+    {
+     "n": 203,
+     "id": "1a0e34c3",
+     "voice": "bf_emma ref",
+     "text": "For example, in the word \"jug\", the first sound is juh.",
+     "kind": "carrier",
+     "model": "Chatterbox",
+     "g2p": "",
+     "template": "T2",
+     "spelling": "juh",
+     "dur": 0.265,
+     "close": 51,
+     "len_err": -0.135,
+     "top": true
+    },
+    {
+     "n": 204,
+     "id": "91187eb1",
+     "voice": "Kyutai built-in VCTK p225",
+     "text": "Say it with me: juh.",
+     "kind": "carrier",
+     "model": "Kyutai TTS",
+     "g2p": "",
+     "template": "T4",
+     "spelling": "juh",
+     "dur": 0.327,
+     "close": 41,
+     "len_err": -0.073,
      "top": false
     }
    ],
@@ -9586,7 +10437,7 @@
      "dur": 0.276,
      "close": 40,
      "len_err": -0.124,
-     "top": true
+     "top": false
     },
     {
      "n": 202,
@@ -9599,6 +10450,36 @@
      "template": "T4",
      "spelling": "puh",
      "dur": 0.479,
+     "close": 33,
+     "len_err": 0.0,
+     "top": false
+    },
+    {
+     "n": 203,
+     "id": "edd42b26",
+     "voice": "bf_emma ref",
+     "text": "Listen: puh.",
+     "kind": "carrier",
+     "model": "Chatterbox",
+     "g2p": "",
+     "template": "T3",
+     "spelling": "puh",
+     "dur": 0.279,
+     "close": 41,
+     "len_err": -0.121,
+     "top": true
+    },
+    {
+     "n": 204,
+     "id": "8b8aeaf7",
+     "voice": "Kyutai built-in VCTK p225",
+     "text": "Listen: puh.",
+     "kind": "carrier",
+     "model": "Kyutai TTS",
+     "g2p": "",
+     "template": "T3",
+     "spelling": "puh",
+     "dur": 0.453,
      "close": 33,
      "len_err": 0.0,
      "top": false
@@ -9633,7 +10514,7 @@
      "kind": "char",
      "g2p": "",
      "close": 33,
-     "top": true
+     "top": false
     },
     {
      "n": 4,
@@ -9920,6 +10801,21 @@
      "close": 32,
      "len_err": 0.0,
      "top": false
+    },
+    {
+     "n": 203,
+     "id": "0cf39e2d",
+     "voice": "bf_emma ref",
+     "text": "For example, in the word \"top\", the first sound is tu.",
+     "kind": "carrier",
+     "model": "Chatterbox",
+     "g2p": "",
+     "template": "T2",
+     "spelling": "tu",
+     "dur": 0.352,
+     "close": 36,
+     "len_err": -0.048,
+     "top": true
     }
    ],
    "digraph-ch": [
@@ -10237,6 +11133,36 @@
      "dur": 0.4,
      "close": 38,
      "len_err": 0.0,
+     "top": false
+    },
+    {
+     "n": 203,
+     "id": "3575e5cd",
+     "voice": "bf_emma ref",
+     "text": "For example, in the word \"chip\", the first sound is chu.",
+     "kind": "carrier",
+     "model": "Chatterbox",
+     "g2p": "",
+     "template": "T2",
+     "spelling": "chu",
+     "dur": 0.399,
+     "close": 40,
+     "len_err": -0.001,
+     "top": false
+    },
+    {
+     "n": 204,
+     "id": "6f07df71",
+     "voice": "Kyutai built-in VCTK p225",
+     "text": "Say it with me: chu.",
+     "kind": "carrier",
+     "model": "Kyutai TTS",
+     "g2p": "",
+     "template": "T4",
+     "spelling": "chu",
+     "dur": 0.527,
+     "close": 34,
+     "len_err": 0.027,
      "top": false
     }
    ],
@@ -10682,6 +11608,21 @@
      "g2p": "",
      "close": 40,
      "top": true
+    },
+    {
+     "n": 201,
+     "id": "cf9c848b",
+     "voice": "Kyutai built-in VCTK p225",
+     "text": "Say it with me: thhhh.",
+     "kind": "carrier",
+     "model": "Kyutai TTS",
+     "g2p": "",
+     "template": "T4",
+     "spelling": "thhhh",
+     "dur": 0.673,
+     "close": 37,
+     "len_err": 0.0,
+     "top": false
     }
    ],
    "digraph-th-voiced": [
@@ -11156,6 +12097,21 @@
      "close": 38,
      "len_err": -0.137,
      "top": false
+    },
+    {
+     "n": 202,
+     "id": "1e142b07",
+     "voice": "Kyutai built-in VCTK p225",
+     "text": "For example, in the word \"sing\", the last sound is nggg.",
+     "kind": "carrier",
+     "model": "Kyutai TTS",
+     "g2p": "",
+     "template": "T2",
+     "spelling": "nggg",
+     "dur": 0.687,
+     "close": 43,
+     "len_err": 0.0,
+     "top": false
     }
    ],
    "digraph-zh": [
@@ -11392,6 +12348,36 @@
      "dur": 0.573,
      "close": 45,
      "len_err": -0.077,
+     "top": false
+    },
+    {
+     "n": 202,
+     "id": "fc3e919c",
+     "voice": "bf_emma ref",
+     "text": "Say it with me: zhhhh.",
+     "kind": "carrier",
+     "model": "Chatterbox",
+     "g2p": "",
+     "template": "T4",
+     "spelling": "zhhhh",
+     "dur": 0.612,
+     "close": 46,
+     "len_err": -0.038,
+     "top": false
+    },
+    {
+     "n": 203,
+     "id": "4cfebb1d",
+     "voice": "Kyutai built-in VCTK p225",
+     "text": "For example, in the word \"vision\", the middle sound is zhhhh.",
+     "kind": "carrier",
+     "model": "Kyutai TTS",
+     "g2p": "",
+     "template": "T2",
+     "spelling": "zhhhh",
+     "dur": 0.587,
+     "close": 47,
+     "len_err": -0.063,
      "top": true
     }
    ],
@@ -11644,6 +12630,21 @@
      "dur": 0.381,
      "close": 35,
      "len_err": -0.019,
+     "top": false
+    },
+    {
+     "n": 203,
+     "id": "6af4b68a",
+     "voice": "bf_emma ref",
+     "text": "For example, in the word \"queen\", the first sound is kwuh.",
+     "kind": "carrier",
+     "model": "Chatterbox",
+     "g2p": "",
+     "template": "T2",
+     "spelling": "kwuh",
+     "dur": 0.265,
+     "close": 30,
+     "len_err": -0.135,
      "top": false
     }
    ],
@@ -11963,6 +12964,21 @@
      "close": 32,
      "len_err": -0.08,
      "top": false
+    },
+    {
+     "n": 203,
+     "id": "78c2c0d4",
+     "voice": "bf_emma ref",
+     "text": "For example, in the word \"box\", the last sound is ks.",
+     "kind": "carrier",
+     "model": "Chatterbox",
+     "g2p": "",
+     "template": "T2",
+     "spelling": "ks",
+     "dur": 0.559,
+     "close": 32,
+     "len_err": 0.059,
+     "top": false
     }
    ]
   },
@@ -12252,6 +13268,21 @@
      "close": 36,
      "len_err": -0.075,
      "top": false
+    },
+    {
+     "n": 204,
+     "id": "292176c9",
+     "voice": "af_heart ref",
+     "text": "For example, in the word \"apple\", the first sound is aah.",
+     "kind": "carrier",
+     "model": "Chatterbox",
+     "g2p": "",
+     "template": "T2",
+     "spelling": "aah",
+     "dur": 0.405,
+     "close": 35,
+     "len_err": 0.0,
+     "top": false
     }
    ],
    "short-e": [
@@ -12333,7 +13364,7 @@
      "kind": "char",
      "g2p": "",
      "close": 44,
-     "top": true
+     "top": false
     },
     {
      "n": 9,
@@ -12539,6 +13570,21 @@
      "close": 38,
      "len_err": -0.095,
      "top": false
+    },
+    {
+     "n": 204,
+     "id": "74fd3db8",
+     "voice": "af_heart ref",
+     "text": "For example, in the word \"egg\", the first sound is eh.",
+     "kind": "carrier",
+     "model": "Chatterbox",
+     "g2p": "",
+     "template": "T2",
+     "spelling": "eh",
+     "dur": 0.339,
+     "close": 48,
+     "len_err": 0.0,
+     "top": true
     }
    ],
    "short-i": [
@@ -12825,6 +13871,21 @@
      "dur": 0.205,
      "close": 39,
      "len_err": -0.095,
+     "top": false
+    },
+    {
+     "n": 204,
+     "id": "efccf7d6",
+     "voice": "af_heart ref",
+     "text": "Say it with me: ih.",
+     "kind": "carrier",
+     "model": "Chatterbox",
+     "g2p": "",
+     "template": "T4",
+     "spelling": "ih",
+     "dur": 0.285,
+     "close": 51,
+     "len_err": -0.015,
      "top": true
     }
    ],
@@ -13113,6 +14174,21 @@
      "close": 41,
      "len_err": -0.055,
      "top": false
+    },
+    {
+     "n": 204,
+     "id": "5af8da13",
+     "voice": "af_heart ref",
+     "text": "Say it with me: ah.",
+     "kind": "carrier",
+     "model": "Chatterbox",
+     "g2p": "",
+     "template": "T4",
+     "spelling": "ah",
+     "dur": 0.52,
+     "close": 38,
+     "len_err": 0.02,
+     "top": false
     }
    ],
    "short-u": [
@@ -13398,6 +14474,21 @@
      "spelling": "uh",
      "dur": 0.367,
      "close": 38,
+     "len_err": 0.0,
+     "top": false
+    },
+    {
+     "n": 204,
+     "id": "6d266c22",
+     "voice": "af_heart ref",
+     "text": "For example, in the word \"umbrella\", the first sound is uh.",
+     "kind": "carrier",
+     "model": "Chatterbox",
+     "g2p": "",
+     "template": "T2",
+     "spelling": "uh",
+     "dur": 0.319,
+     "close": 43,
      "len_err": 0.0,
      "top": false
     }
@@ -13687,6 +14778,21 @@
      "close": 42,
      "len_err": -0.075,
      "top": false
+    },
+    {
+     "n": 204,
+     "id": "a3c02bbb",
+     "voice": "af_heart ref",
+     "text": "For example, in the word \"about\", the first sound is uh.",
+     "kind": "carrier",
+     "model": "Chatterbox",
+     "g2p": "",
+     "template": "T2",
+     "spelling": "uh",
+     "dur": 0.352,
+     "close": 45,
+     "len_err": 0.0,
+     "top": false
     }
    ],
    "long-a": [
@@ -13943,6 +15049,21 @@
      "dur": 0.34,
      "close": 38,
      "len_err": -0.135,
+     "top": false
+    },
+    {
+     "n": 202,
+     "id": "354eaf95",
+     "voice": "af_heart ref",
+     "text": "Say it with me: ay.",
+     "kind": "carrier",
+     "model": "Chatterbox",
+     "g2p": "",
+     "template": "T4",
+     "spelling": "ay",
+     "dur": 0.405,
+     "close": 37,
+     "len_err": -0.07,
      "top": false
     }
    ],
@@ -14216,6 +15337,21 @@
      "close": 36,
      "len_err": -0.15,
      "top": false
+    },
+    {
+     "n": 203,
+     "id": "de5df1b1",
+     "voice": "af_heart ref",
+     "text": "For example, in the word \"eagle\", the first sound is ee.",
+     "kind": "carrier",
+     "model": "Chatterbox",
+     "g2p": "",
+     "template": "T2",
+     "spelling": "ee",
+     "dur": 0.372,
+     "close": 38,
+     "len_err": -0.13,
+     "top": false
     }
    ],
    "long-i": [
@@ -14457,6 +15593,21 @@
      "kind": "char",
      "g2p": "",
      "close": 21,
+     "top": false
+    },
+    {
+     "n": 201,
+     "id": "519fee1c",
+     "voice": "af_heart ref",
+     "text": "Say it with me: eye.",
+     "kind": "carrier",
+     "model": "Chatterbox",
+     "g2p": "",
+     "template": "T4",
+     "spelling": "eye",
+     "dur": 0.465,
+     "close": 41,
+     "len_err": -0.1,
      "top": false
     }
    ],
@@ -14751,7 +15902,7 @@
      "kind": "spell",
      "g2p": "ˈu",
      "close": 41,
-     "top": true
+     "top": false
     },
     {
      "n": 3,
@@ -14987,6 +16138,21 @@
      "close": 41,
      "len_err": -0.143,
      "top": false
+    },
+    {
+     "n": 202,
+     "id": "56680248",
+     "voice": "af_heart ref",
+     "text": "Say it with me: oo.",
+     "kind": "carrier",
+     "model": "Chatterbox",
+     "g2p": "",
+     "template": "T4",
+     "spelling": "oo",
+     "dur": 0.587,
+     "close": 44,
+     "len_err": 0.0,
+     "top": true
     }
    ],
    "short-oo": [
@@ -15274,6 +16440,21 @@
      "close": 41,
      "len_err": 0.0,
      "top": false
+    },
+    {
+     "n": 204,
+     "id": "0c0a886c",
+     "voice": "af_heart ref",
+     "text": "Say it with me: uuh.",
+     "kind": "carrier",
+     "model": "Chatterbox",
+     "g2p": "",
+     "template": "T4",
+     "spelling": "uuh",
+     "dur": 0.412,
+     "close": 38,
+     "len_err": 0.0,
+     "top": false
     }
    ],
    "aw-au": [
@@ -15507,6 +16688,19 @@
      "spelling": "aw",
      "dur": 0.327,
      "len_err": -0.097
+    },
+    {
+     "n": 204,
+     "id": "73fe94b3",
+     "voice": "af_heart ref",
+     "text": "For example, in the word \"August\", the first sound is aw.",
+     "kind": "carrier",
+     "model": "Chatterbox",
+     "g2p": "",
+     "template": "T2",
+     "spelling": "aw",
+     "dur": 0.479,
+     "len_err": 0.0
     }
    ],
    "ow-ou": [
@@ -15558,7 +16752,7 @@
      "kind": "char",
      "g2p": "",
      "close": 47,
-     "top": true
+     "top": false
     },
     {
      "n": 6,
@@ -15779,6 +16973,21 @@
      "close": 42,
      "len_err": -0.11,
      "top": false
+    },
+    {
+     "n": 203,
+     "id": "27264562",
+     "voice": "af_heart ref",
+     "text": "Say it with me: ow.",
+     "kind": "carrier",
+     "model": "Chatterbox",
+     "g2p": "",
+     "template": "T4",
+     "spelling": "ow",
+     "dur": 0.552,
+     "close": 49,
+     "len_err": 0.0,
+     "top": true
     }
    ],
    "oi-oy": [
@@ -15810,7 +17019,7 @@
      "kind": "char",
      "g2p": "",
      "close": 53,
-     "top": true
+     "top": false
     },
     {
      "n": 4,
@@ -16051,6 +17260,21 @@
      "close": 48,
      "len_err": -0.049,
      "top": false
+    },
+    {
+     "n": 203,
+     "id": "87dc00eb",
+     "voice": "af_heart ref",
+     "text": "For example, in the word \"oil\", the first sound is oy.",
+     "kind": "carrier",
+     "model": "Chatterbox",
+     "g2p": "",
+     "template": "T2",
+     "spelling": "oy",
+     "dur": 0.445,
+     "close": 55,
+     "len_err": -0.003,
+     "top": true
     }
    ],
    "r-ar": [
@@ -16072,7 +17296,7 @@
      "kind": "spell",
      "g2p": "ˈɑɹ",
      "close": 43,
-     "top": true
+     "top": false
     },
     {
      "n": 3,
@@ -16338,6 +17562,21 @@
      "close": 34,
      "len_err": -0.106,
      "top": false
+    },
+    {
+     "n": 204,
+     "id": "c5289043",
+     "voice": "af_heart ref",
+     "text": "For example, in the word \"arm\", the first sound is ar.",
+     "kind": "carrier",
+     "model": "Chatterbox",
+     "g2p": "",
+     "template": "T2",
+     "spelling": "ar",
+     "dur": 0.452,
+     "close": 45,
+     "len_err": 0.0,
+     "top": true
     }
    ],
    "r-or": [
@@ -16624,6 +17863,21 @@
      "dur": 0.29,
      "close": 31,
      "len_err": -0.134,
+     "top": false
+    },
+    {
+     "n": 204,
+     "id": "f58b1efb",
+     "voice": "af_heart ref",
+     "text": "For example, in the word \"order\", the first sound is or.",
+     "kind": "carrier",
+     "model": "Chatterbox",
+     "g2p": "",
+     "template": "T2",
+     "spelling": "or",
+     "dur": 0.459,
+     "close": 43,
+     "len_err": 0.0,
      "top": false
     }
    ],
@@ -16912,6 +18166,21 @@
      "close": 41,
      "len_err": -0.056,
      "top": false
+    },
+    {
+     "n": 204,
+     "id": "def9a0c1",
+     "voice": "af_heart ref",
+     "text": "For example, in the word \"earth\", the first sound is err.",
+     "kind": "carrier",
+     "model": "Chatterbox",
+     "g2p": "",
+     "template": "T2",
+     "spelling": "err",
+     "dur": 0.452,
+     "close": 40,
+     "len_err": 0.0,
+     "top": false
     }
    ],
    "r-ear": [
@@ -16933,7 +18202,7 @@
      "kind": "spell",
      "g2p": "ˈɪɹ",
      "close": 52,
-     "top": true
+     "top": false
     },
     {
      "n": 3,
@@ -17199,6 +18468,21 @@
      "close": 42,
      "len_err": -0.092,
      "top": false
+    },
+    {
+     "n": 204,
+     "id": "ec7bc607",
+     "voice": "af_heart ref",
+     "text": "Say it with me: eer.",
+     "kind": "carrier",
+     "model": "Chatterbox",
+     "g2p": "",
+     "template": "T4",
+     "spelling": "eer",
+     "dur": 0.432,
+     "close": 53,
+     "len_err": 0.0,
+     "top": true
     }
    ],
    "r-air": [
@@ -17471,6 +18755,21 @@
      "close": 45,
      "len_err": 0.0,
      "top": false
+    },
+    {
+     "n": 203,
+     "id": "a4b3c7a7",
+     "voice": "af_heart ref",
+     "text": "Say it with me: air.",
+     "kind": "carrier",
+     "model": "Chatterbox",
+     "g2p": "",
+     "template": "T4",
+     "spelling": "air",
+     "dur": 0.512,
+     "close": 46,
+     "len_err": 0.0,
+     "top": false
     }
    ],
    "cons-f": [
@@ -17727,6 +19026,21 @@
      "dur": 0.52,
      "close": 30,
      "len_err": -0.13,
+     "top": false
+    },
+    {
+     "n": 202,
+     "id": "3473b31c",
+     "voice": "af_heart ref",
+     "text": "Say it with me: fffff.",
+     "kind": "carrier",
+     "model": "Chatterbox",
+     "g2p": "",
+     "template": "T4",
+     "spelling": "fffff",
+     "dur": 0.6,
+     "close": 35,
+     "len_err": -0.05,
      "top": false
     }
    ],
@@ -18484,6 +19798,21 @@
      "g2p": "",
      "close": 32,
      "top": false
+    },
+    {
+     "n": 201,
+     "id": "c28bf765",
+     "voice": "af_heart ref",
+     "text": "Say it with me: mmmm.",
+     "kind": "carrier",
+     "model": "Chatterbox",
+     "g2p": "",
+     "template": "T4",
+     "spelling": "mmmm",
+     "dur": 0.732,
+     "close": 43,
+     "len_err": 0.0,
+     "top": false
     }
    ],
    "cons-n": [
@@ -18983,6 +20312,21 @@
      "g2p": "",
      "close": 27,
      "top": false
+    },
+    {
+     "n": 201,
+     "id": "a9a869e8",
+     "voice": "af_heart ref",
+     "text": "Say it with me: rrrr.",
+     "kind": "carrier",
+     "model": "Chatterbox",
+     "g2p": "",
+     "template": "T4",
+     "spelling": "rrrr",
+     "dur": 0.845,
+     "close": 31,
+     "len_err": 0.045,
+     "top": false
     }
    ],
    "cons-s": [
@@ -19225,6 +20569,21 @@
      "g2p": "",
      "close": 20,
      "top": false
+    },
+    {
+     "n": 201,
+     "id": "fd163966",
+     "voice": "af_heart ref",
+     "text": "For example, in the word \"sun\", the first sound is ssss.",
+     "kind": "carrier",
+     "model": "Chatterbox",
+     "g2p": "",
+     "template": "T2",
+     "spelling": "ssss",
+     "dur": 0.665,
+     "close": 38,
+     "len_err": 0.0,
+     "top": false
     }
    ],
    "cons-v": [
@@ -19256,7 +20615,7 @@
      "kind": "char",
      "g2p": "",
      "close": 41,
-     "top": true
+     "top": false
     },
     {
      "n": 4,
@@ -19497,6 +20856,21 @@
      "close": 40,
      "len_err": 0.0,
      "top": false
+    },
+    {
+     "n": 203,
+     "id": "384d75b8",
+     "voice": "af_heart ref",
+     "text": "Say it with me: vvv.",
+     "kind": "carrier",
+     "model": "Chatterbox",
+     "g2p": "",
+     "template": "T4",
+     "spelling": "vvv",
+     "dur": 0.585,
+     "close": 42,
+     "len_err": -0.065,
+     "top": true
     }
    ],
    "cons-w": [
@@ -19783,6 +21157,21 @@
      "dur": 0.3,
      "close": 31,
      "len_err": -0.1,
+     "top": false
+    },
+    {
+     "n": 204,
+     "id": "ac3dca13",
+     "voice": "af_heart ref",
+     "text": "Say it with me: wuh.",
+     "kind": "carrier",
+     "model": "Chatterbox",
+     "g2p": "",
+     "template": "T4",
+     "spelling": "wuh",
+     "dur": 0.287,
+     "close": 34,
+     "len_err": -0.113,
      "top": false
     }
    ],
@@ -20071,6 +21460,21 @@
      "close": 24,
      "len_err": -0.047,
      "top": false
+    },
+    {
+     "n": 204,
+     "id": "cc9132c5",
+     "voice": "af_heart ref",
+     "text": "For example, in the word \"yellow\", the first sound is yuh.",
+     "kind": "carrier",
+     "model": "Chatterbox",
+     "g2p": "",
+     "template": "T2",
+     "spelling": "yuh",
+     "dur": 0.365,
+     "close": 27,
+     "len_err": -0.035,
+     "top": false
     }
    ],
    "cons-z": [
@@ -20122,7 +21526,7 @@
      "kind": "char",
      "g2p": "",
      "close": 43,
-     "top": true
+     "top": false
     },
     {
      "n": 6,
@@ -20328,6 +21732,21 @@
      "close": 41,
      "len_err": -0.037,
      "top": false
+    },
+    {
+     "n": 202,
+     "id": "ae531a7d",
+     "voice": "af_heart ref",
+     "text": "For example, in the word \"zip\", the first sound is zzz.",
+     "kind": "carrier",
+     "model": "Chatterbox",
+     "g2p": "",
+     "template": "T2",
+     "spelling": "zzz",
+     "dur": 0.625,
+     "close": 44,
+     "len_err": -0.025,
+     "top": true
     }
    ],
    "stop-b": [
@@ -20519,7 +21938,7 @@
      "kind": "char",
      "g2p": "bˈu ‖",
      "close": 46,
-     "top": true
+     "top": false
     },
     {
      "n": 20,
@@ -20615,6 +22034,21 @@
      "close": 30,
      "len_err": -0.106,
      "top": false
+    },
+    {
+     "n": 204,
+     "id": "a3f54981",
+     "voice": "af_heart ref",
+     "text": "For example, in the word \"bat\", the first sound is buh.",
+     "kind": "carrier",
+     "model": "Chatterbox",
+     "g2p": "",
+     "template": "T2",
+     "spelling": "buh",
+     "dur": 0.385,
+     "close": 48,
+     "len_err": -0.015,
+     "top": true
     }
    ],
    "stop-ck": [
@@ -20902,6 +22336,21 @@
      "close": 36,
      "len_err": -0.067,
      "top": false
+    },
+    {
+     "n": 204,
+     "id": "a14692ad",
+     "voice": "af_heart ref",
+     "text": "For example, in the word \"cat\", the first sound is kuh.",
+     "kind": "carrier",
+     "model": "Chatterbox",
+     "g2p": "",
+     "template": "T2",
+     "spelling": "kuh",
+     "dur": 0.339,
+     "close": 34,
+     "len_err": -0.061,
+     "top": false
     }
    ],
    "stop-d": [
@@ -21133,7 +22582,7 @@
      "kind": "char",
      "g2p": "",
      "close": 40,
-     "top": true
+     "top": false
     },
     {
      "n": 24,
@@ -21189,6 +22638,21 @@
      "close": 21,
      "len_err": -0.146,
      "top": false
+    },
+    {
+     "n": 204,
+     "id": "55e14242",
+     "voice": "af_heart ref",
+     "text": "Say it with me: duh.",
+     "kind": "carrier",
+     "model": "Chatterbox",
+     "g2p": "",
+     "template": "T4",
+     "spelling": "duh",
+     "dur": 0.452,
+     "close": 41,
+     "len_err": 0.0,
+     "top": true
     }
    ],
    "stop-g": [
@@ -21430,7 +22894,7 @@
      "kind": "char",
      "g2p": "",
      "close": 45,
-     "top": true
+     "top": false
     },
     {
      "n": 201,
@@ -21476,6 +22940,21 @@
      "close": 33,
      "len_err": -0.112,
      "top": false
+    },
+    {
+     "n": 204,
+     "id": "94b201d9",
+     "voice": "af_heart ref",
+     "text": "For example, in the word \"goat\", the first sound is guh.",
+     "kind": "carrier",
+     "model": "Chatterbox",
+     "g2p": "",
+     "template": "T2",
+     "spelling": "guh",
+     "dur": 0.385,
+     "close": 54,
+     "len_err": -0.015,
+     "top": true
     }
    ],
    "stop-j": [
@@ -21697,7 +23176,7 @@
      "kind": "char",
      "g2p": "",
      "close": 40,
-     "top": true
+     "top": false
     },
     {
      "n": 23,
@@ -21763,6 +23242,21 @@
      "close": 38,
      "len_err": -0.048,
      "top": false
+    },
+    {
+     "n": 204,
+     "id": "5466e797",
+     "voice": "af_heart ref",
+     "text": "Say it with me: juh.",
+     "kind": "carrier",
+     "model": "Chatterbox",
+     "g2p": "",
+     "template": "T4",
+     "spelling": "juh",
+     "dur": 0.32,
+     "close": 41,
+     "len_err": -0.08,
+     "top": true
     }
    ],
    "stop-p": [
@@ -22034,7 +23528,7 @@
      "dur": 0.316,
      "close": 38,
      "len_err": -0.084,
-     "top": true
+     "top": false
     },
     {
      "n": 203,
@@ -22050,6 +23544,21 @@
      "close": 36,
      "len_err": -0.041,
      "top": false
+    },
+    {
+     "n": 204,
+     "id": "a27c3362",
+     "voice": "af_heart ref",
+     "text": "For example, in the word \"pot\", the first sound is puh.",
+     "kind": "carrier",
+     "model": "Chatterbox",
+     "g2p": "",
+     "template": "T2",
+     "spelling": "puh",
+     "dur": 0.279,
+     "close": 44,
+     "len_err": -0.121,
+     "top": true
     }
    ],
    "stop-t": [
@@ -22241,7 +23750,7 @@
      "kind": "char",
      "g2p": "tˈɑ ‖",
      "close": 33,
-     "top": true
+     "top": false
     },
     {
      "n": 20,
@@ -22337,6 +23846,21 @@
      "close": 33,
      "len_err": -0.064,
      "top": false
+    },
+    {
+     "n": 204,
+     "id": "1e167baf",
+     "voice": "af_heart ref",
+     "text": "For example, in the word \"top\", the first sound is tuh.",
+     "kind": "carrier",
+     "model": "Chatterbox",
+     "g2p": "",
+     "template": "T2",
+     "spelling": "tuh",
+     "dur": 0.332,
+     "close": 36,
+     "len_err": -0.068,
+     "top": true
     }
    ],
    "digraph-ch": [
@@ -22623,6 +24147,21 @@
      "dur": 0.439,
      "close": 40,
      "len_err": 0.0,
+     "top": false
+    },
+    {
+     "n": 204,
+     "id": "3403055f",
+     "voice": "af_heart ref",
+     "text": "For example, in the word \"chip\", the first sound is chuh.",
+     "kind": "carrier",
+     "model": "Chatterbox",
+     "g2p": "",
+     "template": "T2",
+     "spelling": "chuh",
+     "dur": 0.292,
+     "close": 42,
+     "len_err": -0.108,
      "top": false
     }
    ],
@@ -23778,7 +25317,7 @@
      "kind": "char",
      "g2p": "ðə wˈɜːd ɪz zˌiːˌeɪtʃˈeɪtʃˌeɪtʃˈeɪtʃ.",
      "close": 46,
-     "top": true
+     "top": false
     },
     {
      "n": 18,
@@ -23864,6 +25403,21 @@
      "close": 34,
      "len_err": -0.127,
      "top": false
+    },
+    {
+     "n": 202,
+     "id": "8b8d0cae",
+     "voice": "af_heart ref",
+     "text": "Say it with me: zhhhh.",
+     "kind": "carrier",
+     "model": "Chatterbox",
+     "g2p": "",
+     "template": "T4",
+     "spelling": "zhhhh",
+     "dur": 0.652,
+     "close": 48,
+     "len_err": 0.0,
+     "top": true
     }
    ],
    "extra-qu": [
@@ -24120,7 +25674,7 @@
      "dur": 0.325,
      "close": 37,
      "len_err": -0.075,
-     "top": true
+     "top": false
     },
     {
      "n": 202,
@@ -24151,6 +25705,21 @@
      "close": 32,
      "len_err": 0.0,
      "top": false
+    },
+    {
+     "n": 204,
+     "id": "461f582e",
+     "voice": "af_heart ref",
+     "text": "Say it with me: kwuh.",
+     "kind": "carrier",
+     "model": "Chatterbox",
+     "g2p": "",
+     "template": "T4",
+     "spelling": "kwuh",
+     "dur": 0.339,
+     "close": 38,
+     "len_err": -0.061,
+     "top": true
     }
    ],
    "extra-x": [
@@ -24437,6 +26006,21 @@
      "dur": 0.307,
      "close": 29,
      "len_err": -0.093,
+     "top": false
+    },
+    {
+     "n": 204,
+     "id": "97fdd894",
+     "voice": "af_heart ref",
+     "text": "For example, in the word \"box\", the last sound is ks.",
+     "kind": "carrier",
+     "model": "Chatterbox",
+     "g2p": "",
+     "template": "T2",
+     "spelling": "ks",
+     "dur": 0.553,
+     "close": 35,
+     "len_err": 0.053,
      "top": false
     }
    ]

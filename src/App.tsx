@@ -9,6 +9,8 @@ import {
   AudioEngineConfig,
   DEFAULT_AUDIO_CONFIG,
   PhonicsAudioEngine,
+  SG_SOURCES,
+  SgSource,
   hasActiveProKey,
   stopAllSpeech,
 } from './audio/PhonicsAudioEngine';
@@ -115,19 +117,19 @@ export default function App() {
     <div className="min-h-screen bg-[#FAF8F4] text-slate-900 flex flex-col">
       {/* Three-Zone Top Bar */}
       <header className="sticky top-0 z-30 border-b border-slate-200/90 bg-[#FAF8F4]/95 backdrop-blur-sm">
-        <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 sm:gap-8 px-4 sm:px-6 py-3.5">
+        <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 sm:gap-8 px-4 sm:px-6 py-3.5">
           {/* Zone 1: Brand Wordmark */}
           <button
             type="button"
             onClick={() => handleTabChange('soundboard')}
-            className="font-display text-xl sm:text-2xl font-bold tracking-tight text-slate-900 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 rounded-lg"
+            className="font-display text-lg sm:text-2xl font-bold tracking-tight text-slate-900 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 rounded-lg"
           >
             Phonics Studio
           </button>
 
           {/* Zone 2: Desktop Navigation */}
           <nav
-            className="hidden md:flex items-center gap-6"
+            className="hidden xl:flex items-center gap-6"
             aria-label="Learning modes"
           >
             {navItems.map((item) => {
@@ -156,23 +158,40 @@ export default function App() {
           </nav>
 
           {/* Zone 3: Primary Action */}
-          <div className="flex items-center shrink-0">
+          <div className="flex items-center gap-2 shrink-0">
+            <label className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-slate-700">
+              <span className="hidden sm:inline">Sounds</span>
+              <select
+                aria-label="Sounds from"
+                value={audioConfig.provider === 'soundgarden' ? audioConfig.sgSource || 'ours' : 'ours'}
+                onChange={(e) =>
+                  setAudioConfig({ ...audioConfig, provider: 'soundgarden', sgSource: e.target.value as SgSource })
+                }
+                className="max-w-[8.5rem] sm:max-w-none rounded-xl border border-slate-300 bg-white px-2 py-2 text-xs sm:text-sm font-bold text-slate-800 min-h-11"
+              >
+                {SG_SOURCES.map(([id, label]) => (
+                  <option key={id} value={id}>
+                    {label}
+                  </option>
+                ))}
+              </select>
+            </label>
             <button
               type="button"
               onClick={() => {
                 playWoodClick(audioConfig.uiSoundsMuted);
                 setSettingsOpen(true);
               }}
-              className="phonics-tile inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-white px-4 py-2 text-xs sm:text-sm font-bold text-slate-800 shadow-[0_3px_0_rgba(15,23,42,0.08)] hover:bg-slate-50 whitespace-nowrap shrink-0"
+              className="phonics-tile inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-white px-3 sm:px-4 py-2 min-h-11 text-xs sm:text-sm font-bold text-slate-800 shadow-[0_3px_0_rgba(15,23,42,0.08)] hover:bg-slate-50 whitespace-nowrap shrink-0"
             >
               <SlidersHorizontal className="h-4 w-4 text-amber-600" />
-              <span>{proActive ? 'Audio Settings (Pro)' : 'Audio Settings'}</span>
+              <span className="sr-only sm:not-sr-only">{proActive ? 'Audio Settings (Pro)' : 'Audio Settings'}</span>
             </button>
           </div>
         </div>
 
         {/* Mobile Mode Switcher Row */}
-        <div className="flex md:hidden items-center gap-1.5 overflow-x-auto border-t border-slate-200/70 px-4 py-2">
+        <div className="flex xl:hidden items-center gap-1.5 overflow-x-auto border-t border-slate-200/70 px-4 py-2">
           {navItems.map((item) => {
             const active = activeTab === item.id;
             return (
