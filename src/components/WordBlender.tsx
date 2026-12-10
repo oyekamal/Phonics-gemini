@@ -310,7 +310,7 @@ export const WordBlender: React.FC<WordBlenderProps> = ({
                       <span
                         className="mt-2 font-mono text-xs font-semibold"
                         style={{
-                          color: isHighlighted ? 'rgba(255,255,255,0.9)' : '#64748B',
+                          color: isHighlighted ? 'rgba(255,255,255,0.9)' : '#475569',
                         }}
                       >
                         /{phoneme.ipa}/
