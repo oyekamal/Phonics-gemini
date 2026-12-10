@@ -21,8 +21,9 @@ import { ListenAndFindGame } from './components/ListenAndFindGame';
 import { TeacherAudioLab } from './components/TeacherAudioLab';
 import { AudioSettingsDrawer } from './components/AudioSettingsDrawer';
 import { VoiceCheck } from './components/VoiceCheck';
+import { SentenceCheck } from './components/SentenceCheck';
 
-type AppTab = 'soundboard' | 'blender' | 'quiz' | 'lab' | 'voices';
+type AppTab = 'soundboard' | 'blender' | 'quiz' | 'lab' | 'voices' | 'sentences';
 
 const CONFIG_STORAGE_KEY = 'phonics_studio_audio_config_v2';
 const CUSTOM_TTS_STORAGE_KEY = 'phonics_studio_custom_tts_v1';
@@ -109,6 +110,7 @@ export default function App() {
     { id: 'quiz', label: 'Listen & Find' },
     { id: 'lab', label: 'Teacher Audio Lab' },
     { id: 'voices', label: 'Voice Check' },
+    { id: 'sentences', label: 'Sentences' },
   ];
 
   const proActive = audioConfig.provider !== 'browser' && hasActiveProKey(audioConfig);
@@ -248,6 +250,7 @@ export default function App() {
             cacheVersion={cacheVersion}
           />
         )}
+        {activeTab === 'sentences' && <SentenceCheck />}
         {activeTab === 'voices' && (
           <VoiceCheck
             config={audioConfig}
