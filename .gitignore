@@ -6,3 +6,9 @@ coverage/
 *.log
 .env*
 !.env.example
+
+# Reference-course clips are never committed. Only the two shipped sets are allowed in public/rc.
+public/rc/*
+!public/rc/human-*.mp3
+!public/rc/jugnu-*.mp3
+!public/rc/index.json

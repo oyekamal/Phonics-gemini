@@ -87,6 +87,15 @@ export const REF_FILE: Record<string, string> = {
 };
 
 const localClipCache = new Map<string, Blob>();
+// rc/index.json lists the shipped human-* and jugnu-* clips, so a missing one is not requested (no 404s).
+let rcIndex: Promise<Set<string> | null> | null = null;
+function shippedClips(): Promise<Set<string> | null> {
+  rcIndex ??= fetch(`${import.meta.env.BASE_URL}rc/index.json`)
+    .then((r) => (r.ok ? r.json() : null))
+    .then((list) => (Array.isArray(list) ? new Set<string>(list) : null))
+    .catch(() => null);
+  return rcIndex;
+}
 // A comparison clip: loaded into this browser (Voice Check "Load comparison clips"), or rc/<name>.mp3 beside a
 // local copy. A dev server or Pages may answer a missing file with index.html, so check the type.
 export async function fetchLocalClip(name: string): Promise<Blob | null> {
@@ -96,7 +105,8 @@ export async function fetchLocalClip(name: string): Promise<Blob | null> {
   // Reference-course clips are never hosted, so only probe for them beside a local copy (no 404s on the live site).
   const isShipped = /^(human|jugnu)-/.test(name);
   const isLocalHost = typeof location !== 'undefined' && /^(localhost|127\.0\.0\.1|\[::1\]|)$/.test(location.hostname);
-  if (!blob && (isShipped || isLocalHost)) {
+  const known = isShipped ? await shippedClips() : null;
+  if (!blob && ((isShipped && (!known || known.has(name) || isLocalHost)) || (!isShipped && isLocalHost))) {
     try {
       const r = await fetch(`${import.meta.env.BASE_URL}rc/${name}.mp3`);
       if (r.ok && (r.headers.get('content-type') || '').includes('audio')) blob = await r.blob();
