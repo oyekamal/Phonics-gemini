@@ -194,8 +194,8 @@ export function VoiceCheck({
             ))}
           </select>
         </label>
-        <label className="flex items-center gap-2 text-sm font-bold text-slate-700">
-          <input type="checkbox" checked={closestFirst} onChange={(e) => setClosestFirst(e.target.checked)} />
+        <label className="flex items-center gap-2 min-h-11 text-sm font-bold text-slate-700">
+          <input type="checkbox" className="h-5 w-5" checked={closestFirst} onChange={(e) => setClosestFirst(e.target.checked)} />
           Closest to ReadingCraft first
         </label>
         <button
@@ -281,7 +281,7 @@ export function VoiceCheck({
                       <button
                         type="button"
                         onClick={() => PhonicsAudioEngine.playUrl(sgClipUrl(accent, p.id, t.n))}
-                        className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-bold min-h-11"
+                        className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-bold min-h-11 min-w-11"
                         aria-label={`Play take ${t.n}`}
                       >
                         ▶ {t.n}

@@ -366,7 +366,7 @@ export const ListenAndFindGame: React.FC<ListenAndFindGameProps> = ({
                   playWoodClick(config.uiSoundsMuted);
                   startNextRound(pool, true);
                 }}
-                className="inline-flex items-center gap-1.5 text-xs font-bold text-slate-500 hover:text-slate-800"
+                className="inline-flex items-center gap-1.5 min-h-11 px-3 text-xs font-bold text-slate-600 hover:text-slate-800"
               >
                 <RotateCcw className="h-3.5 w-3.5" />
                 Skip to another sound

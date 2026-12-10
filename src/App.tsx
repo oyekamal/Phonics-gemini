@@ -141,10 +141,10 @@ export default function App() {
                   key={item.id}
                   type="button"
                   onClick={() => handleTabChange(item.id)}
-                  className={`relative py-1.5 text-sm font-extrabold transition-colors whitespace-nowrap shrink-0 ${
+                  className={`relative inline-flex items-center min-h-11 py-1.5 text-sm font-extrabold transition-colors whitespace-nowrap shrink-0 ${
                     active
                       ? 'text-slate-900'
-                      : 'text-slate-500 hover:text-slate-900'
+                      : 'text-slate-600 hover:text-slate-900'
                   }`}
                 >
                   {item.label}
@@ -184,7 +184,7 @@ export default function App() {
                 playWoodClick(audioConfig.uiSoundsMuted);
                 setSettingsOpen(true);
               }}
-              className="phonics-tile inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-white px-3 sm:px-4 py-2 min-h-11 text-xs sm:text-sm font-bold text-slate-800 shadow-[0_3px_0_rgba(15,23,42,0.08)] hover:bg-slate-50 whitespace-nowrap shrink-0"
+              className="phonics-tile inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-white px-3 sm:px-4 py-2 min-h-11 min-w-11 justify-center text-xs sm:text-sm font-bold text-slate-800 shadow-[0_3px_0_rgba(15,23,42,0.08)] hover:bg-slate-50 whitespace-nowrap shrink-0"
             >
               <SlidersHorizontal className="h-4 w-4 text-amber-600" />
               <span className="sr-only sm:not-sr-only">{proActive ? 'Audio Settings (Pro)' : 'Audio Settings'}</span>
@@ -193,7 +193,7 @@ export default function App() {
         </div>
 
         {/* Mobile Mode Switcher Row */}
-        <div className="flex xl:hidden items-center gap-1.5 overflow-x-auto border-t border-slate-200/70 px-4 py-2">
+        <div className="flex xl:hidden flex-wrap items-center gap-1.5 border-t border-slate-200/70 px-4 py-2">
           {navItems.map((item) => {
             const active = activeTab === item.id;
             return (
@@ -201,7 +201,7 @@ export default function App() {
                 key={item.id}
                 type="button"
                 onClick={() => handleTabChange(item.id)}
-                className={`rounded-lg px-3 py-1.5 text-xs font-extrabold transition-colors whitespace-nowrap shrink-0 ${
+                className={`rounded-lg px-3 py-2 min-h-11 text-sm font-extrabold transition-colors whitespace-nowrap shrink-0 ${
                   active
                     ? 'bg-slate-900 text-white'
                     : 'text-slate-600 hover:bg-slate-100'

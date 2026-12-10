@@ -191,7 +191,7 @@ export const SoundboardExplorer: React.FC<SoundboardExplorerProps> = ({
             </span>
             {selectedPhoneme.badgeText && (
               <span
-                className="mt-1 text-[11px] font-extrabold tracking-wide"
+                className="mt-1 text-xs font-extrabold tracking-wide"
                 style={{ color: meta.text }}
               >
                 {selectedPhoneme.badgeText}
@@ -306,13 +306,13 @@ export const SoundboardExplorer: React.FC<SoundboardExplorerProps> = ({
               <button
                 type="button"
                 onClick={handlePlayPure}
-                className="inline-flex items-center gap-1.5 rounded-xl bg-slate-900 px-3.5 py-2 text-xs font-bold text-white hover:bg-slate-800 whitespace-nowrap shrink-0"
+                className="inline-flex items-center gap-1.5 rounded-xl bg-slate-900 px-3.5 py-2 min-h-11 text-xs font-bold text-white hover:bg-slate-800 whitespace-nowrap shrink-0"
               >
                 <Sparkles className="h-3.5 w-3.5" />
                 Test
               </button>
             </div>
-            <p className="text-[11px] leading-snug text-slate-500">
+            <p className="text-xs leading-snug text-slate-500">
               Default: <code className="font-mono font-semibold">{selectedPhoneme.ttsRespelling}</code>.
               Tweak letters to fine-tune how your browser voice pronounces this phoneme.
             </p>
@@ -408,7 +408,7 @@ export const SoundboardExplorer: React.FC<SoundboardExplorerProps> = ({
                   {phoneme.tileText}
                 </span>
                 {phoneme.badgeText && (
-                  <span className="text-[11px] font-bold text-slate-500">
+                  <span className="text-xs font-bold text-slate-500">
                     ({phoneme.badgeText})
                   </span>
                 )}
@@ -426,7 +426,7 @@ export const SoundboardExplorer: React.FC<SoundboardExplorerProps> = ({
                 </div>
                 {showArticulationTag && (
                   <div
-                    className="text-[11px] font-extrabold leading-tight"
+                    className="text-xs font-extrabold leading-tight"
                     style={{ color: catMeta.text }}
                   >
                     {catMeta.articulationBadge}

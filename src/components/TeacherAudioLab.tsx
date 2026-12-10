@@ -283,7 +283,7 @@ export const TeacherAudioLab: React.FC<TeacherAudioLabProps> = ({
             type="text"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            placeholder="Filter by grapheme, word, IPA, or category..."
+            aria-label="Filter sounds" placeholder="Filter by grapheme, word, IPA, or category..."
             className="w-full rounded-xl border border-slate-300 bg-[#FAF8F4] py-2.5 pl-10 pr-4 text-sm font-semibold text-slate-800 placeholder:text-slate-400 focus:border-amber-500 focus:bg-white focus:outline-none"
           />
         </div>
@@ -353,7 +353,7 @@ export const TeacherAudioLab: React.FC<TeacherAudioLabProps> = ({
                         {meta.shortLabel}
                       </span>
                       {phoneme.isStop && (
-                        <div className="text-[11px] text-slate-400">
+                        <div className="text-xs text-slate-400">
                           120ms stop pad
                         </div>
                       )}
@@ -371,7 +371,7 @@ export const TeacherAudioLab: React.FC<TeacherAudioLabProps> = ({
                         <button
                           type="button"
                           onClick={() => handleCopySsml(phoneme)}
-                          className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-500 hover:text-slate-900 hover:bg-slate-50"
+                          className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-500 hover:text-slate-900 hover:bg-slate-50"
                           title="Copy SSML XML"
                           aria-label={`Copy SSML for ${phoneme.grapheme}`}
                         >
@@ -397,14 +397,14 @@ export const TeacherAudioLab: React.FC<TeacherAudioLabProps> = ({
                     <td className="py-3 pl-3 pr-5 text-right whitespace-nowrap">
                       <div className="inline-flex items-center gap-2">
                         {isCached && (
-                          <span className="text-[11px] font-extrabold text-emerald-700">
+                          <span className="text-xs font-extrabold text-emerald-700">
                             Cached
                           </span>
                         )}
                         <button
                           type="button"
                           onClick={() => handlePlay(phoneme)}
-                          className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-bold text-slate-700 hover:bg-slate-100"
+                          className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-2.5 min-h-11 text-xs font-bold text-slate-700 hover:bg-slate-100"
                         >
                           <Volume2 className="h-3.5 w-3.5" />
                           Play
@@ -413,7 +413,7 @@ export const TeacherAudioLab: React.FC<TeacherAudioLabProps> = ({
                           type="button"
                           onClick={() => handleDownloadOne(phoneme)}
                           disabled={downloadingId === phoneme.id}
-                          className="inline-flex items-center gap-1.5 rounded-lg bg-slate-900 px-2.5 py-1.5 text-xs font-bold text-white hover:bg-slate-800 disabled:opacity-60"
+                          className="inline-flex items-center gap-1.5 rounded-lg bg-slate-900 px-3 py-2.5 min-h-11 text-xs font-bold text-white hover:bg-slate-800 disabled:opacity-60"
                         >
                           {downloadingId === phoneme.id ? (
                             <Loader2 className="h-3.5 w-3.5 animate-spin" />
