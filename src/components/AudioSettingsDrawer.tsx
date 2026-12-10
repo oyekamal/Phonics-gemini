@@ -15,7 +15,10 @@ import {
   AudioEngineConfig,
   AudioProvider,
   PhonicsAudioEngine,
+  SG_SOURCES,
+  SgSource,
   clearAllCachedAudioBlobs,
+  referenceClip,
   getAllCachedKeys,
   hasActiveProKey,
 } from '../audio/PhonicsAudioEngine';
@@ -42,6 +45,14 @@ export const AudioSettingsDrawer: React.FC<AudioSettingsDrawerProps> = ({
   const [cacheCount, setCacheCount] = useState(0);
   const [testState, setTestState] = useState<'idle' | 'testing' | 'ok' | 'error'>('idle');
   const [testMsg, setTestMsg] = useState('');
+  // Only offer comparison sources whose clips are on this computer (never on the public site).
+  const [sources, setSources] = useState<[SgSource, string][]>([SG_SOURCES[0]]);
+  useEffect(() => {
+    if (!open) return;
+    Promise.all(SG_SOURCES.map(async (s) => (s[0] === 'ours' || (await referenceClip(s[0], 'cons-m')) ? s : null))).then(
+      (found) => setSources(found.filter(Boolean) as [SgSource, string][])
+    );
+  }, [open]);
 
   useEffect(() => {
     if (!open) return;
@@ -179,6 +190,30 @@ export const AudioSettingsDrawer: React.FC<AudioSettingsDrawerProps> = ({
                     {acc === 'uk' ? 'British woman' : 'American woman'}
                   </button>
                 ))}
+              </div>
+            )}
+            {config.provider === 'soundgarden' && sources.length > 1 && (
+              <div className="mt-3">
+                <span className="text-xs font-bold text-slate-600">Sounds from (to compare in every tab)</span>
+                <div className="mt-1 grid grid-cols-2 gap-2" role="group" aria-label="Sound source">
+                  {sources.map(([id, label]) => (
+                    <button
+                      key={id}
+                      type="button"
+                      onClick={() => updateField('sgSource', id)}
+                      className={`rounded-xl border px-3 py-2 text-sm font-bold min-h-11 ${
+                        (config.sgSource || 'ours') === id
+                          ? 'border-amber-500 bg-amber-50/70 text-slate-900'
+                          : 'border-slate-200 bg-white text-slate-600 hover:bg-slate-50'
+                      }`}
+                    >
+                      {label}
+                    </button>
+                  ))}
+                </div>
+                <p className="mt-1 text-xs text-slate-500">
+                  If a source has no clip for a sound, our own voice plays it.
+                </p>
               </div>
             )}
           </section>

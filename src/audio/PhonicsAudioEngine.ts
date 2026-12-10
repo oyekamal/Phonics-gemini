@@ -10,6 +10,7 @@ export type SgAccent = 'uk' | 'us';
 export interface AudioEngineConfig {
   provider: AudioProvider;
   sgAccent: SgAccent;
+  sgSource?: SgSource;
   browserVoiceURI: string;
   speechRate: number;
   elevenLabsApiKey: string;
@@ -25,6 +26,7 @@ export interface AudioEngineConfig {
 export const DEFAULT_AUDIO_CONFIG: AudioEngineConfig = {
   provider: 'soundgarden',
   sgAccent: 'uk',
+  sgSource: 'ours',
   browserVoiceURI: '',
   speechRate: 0.9,
   elevenLabsApiKey: '',
@@ -61,6 +63,51 @@ export function setSgPick(accent: SgAccent, phonemeId: string, take: number): vo
 
 export function sgClipUrl(accent: SgAccent, phonemeId: string, take: number): string {
   return `${import.meta.env.BASE_URL}voices/${accent}/${phonemeId}/${take}.mp3`;
+}
+
+// Comparison sources. Their clips are never shipped with the site: ReadingCraft clips come from this
+// browser (loaded in Voice Check) or rc/<name>.mp3 beside a local copy; human/jugnu from rc/<source>-<id>.mp3.
+export type SgSource = 'ours' | 'readingcraft' | 'human' | 'jugnu';
+export const SG_SOURCES: [SgSource, string][] = [
+  ['ours', 'Our voices'],
+  ['readingcraft', 'ReadingCraft'],
+  ['human', 'Human teacher'],
+  ['jugnu', 'Jugnu now'],
+];
+export const REF_PREFIX = 'ref:';
+export const REF_FILE: Record<string, string> = {
+  'short-a': 'a-short', 'short-e': 'e-short', 'short-i': 'i-short', 'short-o': 'o-short', 'short-u': 'u-short',
+  schwa: 'schwa', 'long-a': 'a-long', 'long-e': 'e-long', 'long-i': 'i-long', 'long-o': 'o-long',
+  'long-oo': 'oo-long', 'short-oo': 'oo-short', 'ow-ou': 'ow', 'oi-oy': 'oi', 'r-ar': 'ar', 'r-or': 'or',
+  'r-er': 'er', 'r-ear': 'ear', 'r-air': 'air', 'cons-f': 'f', 'cons-h': 'h', 'cons-l': 'l', 'cons-m': 'm',
+  'cons-n': 'n', 'cons-r': 'r', 'cons-s': 's', 'cons-v': 'v', 'cons-w': 'w', 'cons-y': 'y', 'cons-z': 'z',
+  'stop-b': 'b', 'stop-ck': 'k', 'stop-d': 'd', 'stop-g': 'g', 'stop-j': 'j', 'stop-p': 'p', 'stop-t': 't',
+  'digraph-ch': 'ch', 'digraph-sh': 'sh', 'digraph-th-quiet': 'th', 'digraph-th-voiced': 'th_v',
+  'digraph-ng': 'ng', 'digraph-zh': 'zh', 'extra-qu': 'qu', 'extra-x': 'x',
+};
+
+const localClipCache = new Map<string, Blob | null>();
+// Fetch rc/<name>.mp3 beside a local copy; a dev server or Pages may answer with index.html, so check the type.
+export async function fetchLocalClip(name: string): Promise<Blob | null> {
+  if (localClipCache.has(name)) return localClipCache.get(name)!;
+  let blob: Blob | null = null;
+  try {
+    const r = await fetch(`${import.meta.env.BASE_URL}rc/${name}.mp3`);
+    if (r.ok && (r.headers.get('content-type') || '').includes('audio')) blob = await r.blob();
+  } catch {
+    blob = null;
+  }
+  localClipCache.set(name, blob);
+  return blob;
+}
+
+export async function referenceClip(source: SgSource, phonemeId: string): Promise<Blob | null> {
+  if (source === 'ours') return null;
+  if (source === 'readingcraft') {
+    const n = REF_FILE[phonemeId];
+    return n ? (await getCachedBlobFromIDB(REF_PREFIX + n)) || fetchLocalClip(n) : null;
+  }
+  return fetchLocalClip(`${source}-${phonemeId}`);
 }
 
 const DB_NAME = 'PhonicsStudioAudioDB';
@@ -491,6 +538,12 @@ class PhonicsAudioEngineImpl {
     const respelling = (customTts ?? phoneme.ttsRespelling).trim() || phoneme.ttsRespelling;
 
     if (config.provider === 'soundgarden') {
+      const ref = await referenceClip(config.sgSource || 'ours', phoneme.id);
+      if (ref) {
+        await this.playBlob(ref);
+        return { usedPro: true };
+      }
+      // ponytail: source has no clip for this sound (e.g. Jugnu has no k, v, z): our own take plays instead
       const accent = config.sgAccent || 'uk';
       const ok = await this.playUrl(sgClipUrl(accent, phoneme.id, getSgPick(accent, phoneme.id)));
       if (ok) return { usedPro: true };
@@ -526,6 +579,10 @@ class PhonicsAudioEngineImpl {
 
   async speakWord(word: string, config: AudioEngineConfig): Promise<void> {
     if (config.provider === 'soundgarden') {
+      if (config.sgSource === 'human') {
+        const w = await fetchLocalClip(`human-word-${word.toLowerCase()}`);
+        if (w) return this.playBlob(w);
+      }
       const url = `${import.meta.env.BASE_URL}voices/words/${config.sgAccent || 'uk'}/${encodeURIComponent(word.toLowerCase())}.mp3`;
       if (await this.playUrl(url)) return;
       // ponytail: word not recorded yet, fall back to the browser voice

@@ -3,6 +3,8 @@ import { PHONEMES } from '../data/phonemes';
 import {
   AudioEngineConfig,
   PhonicsAudioEngine,
+  REF_FILE,
+  REF_PREFIX,
   SgAccent,
   getCachedBlobFromIDB,
   getSgPick,
@@ -25,20 +27,7 @@ type Manifest = { accents: Record<SgAccent, Record<string, Take[]>> };
 type Mark = { verdict?: 'right' | 'wrong'; note?: string; spelling?: string };
 
 const MARKS_KEY = 'sg_voice_marks_v3';
-const REF_PREFIX = 'ref:';
-
-// Reference clips the teacher loads from her own computer. They are kept in this browser only,
-// never shipped with the site (the reference audio is someone else's copyrighted work).
-const REF_FILE: Record<string, string> = {
-  'short-a': 'a-short', 'short-e': 'e-short', 'short-i': 'i-short', 'short-o': 'o-short', 'short-u': 'u-short',
-  schwa: 'schwa', 'long-a': 'a-long', 'long-e': 'e-long', 'long-i': 'i-long', 'long-o': 'o-long',
-  'long-oo': 'oo-long', 'short-oo': 'oo-short', 'ow-ou': 'ow', 'oi-oy': 'oi', 'r-ar': 'ar', 'r-or': 'or',
-  'r-er': 'er', 'r-ear': 'ear', 'r-air': 'air', 'cons-f': 'f', 'cons-h': 'h', 'cons-l': 'l', 'cons-m': 'm',
-  'cons-n': 'n', 'cons-r': 'r', 'cons-s': 's', 'cons-v': 'v', 'cons-w': 'w', 'cons-y': 'y', 'cons-z': 'z',
-  'stop-b': 'b', 'stop-ck': 'k', 'stop-d': 'd', 'stop-g': 'g', 'stop-j': 'j', 'stop-p': 'p', 'stop-t': 't',
-  'digraph-ch': 'ch', 'digraph-sh': 'sh', 'digraph-th-quiet': 'th', 'digraph-th-voiced': 'th_v',
-  'digraph-ng': 'ng', 'digraph-zh': 'zh', 'extra-qu': 'qu', 'extra-x': 'x',
-};
+// Reference clips (REF_FILE) live in the audio engine; they stay in this browser or beside a local copy, never shipped.
 const LOCAL_SOURCES: [string, string][] = [
   ['human', 'Human teacher'],
   ['jugnu', 'Jugnu now'],
