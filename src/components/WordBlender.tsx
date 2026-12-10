@@ -281,6 +281,7 @@ export const WordBlender: React.FC<WordBlenderProps> = ({
                     onClick={() => handleTapTile(slot, idx)}
                     style={{
                       backgroundColor: isHighlighted ? meta.color : meta.softBg,
+                      backgroundImage: isHighlighted ? 'linear-gradient(rgba(15,23,42,0.45), rgba(15,23,42,0.45))' : undefined,
                       borderColor:
                         isHighlighted || isCustomFocused ? meta.color : meta.border,
                       boxShadow: isHighlighted
@@ -310,7 +311,7 @@ export const WordBlender: React.FC<WordBlenderProps> = ({
                       <span
                         className="mt-2 font-mono text-xs font-semibold"
                         style={{
-                          color: isHighlighted ? 'rgba(255,255,255,0.9)' : '#475569',
+                          color: isHighlighted ? '#FFFFFF' : '#475569',
                         }}
                       >
                         /{phoneme.ipa}/
