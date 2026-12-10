@@ -129,7 +129,7 @@ export const SentenceCheck: React.FC = () => {
         </button>
       </div>
 
-      {!manifest && <p className="text-sm text-slate-500">Loading…</p>}
+      {!manifest && <p className="text-sm text-slate-600">Loading…</p>}
       {phonemes.map((p) => (
         <section key={p.id} className="rounded-2xl border border-slate-200 bg-white p-4">
           <h2 className="text-lg font-bold text-slate-900">

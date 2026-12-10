@@ -237,7 +237,7 @@ export const SoundboardExplorer: React.FC<SoundboardExplorerProps> = ({
               <button
                 type="button"
                 onClick={handlePlayPure}
-                style={{ backgroundColor: meta.color }}
+                style={{ backgroundColor: meta.color, backgroundImage: 'linear-gradient(rgba(15,23,42,0.45), rgba(15,23,42,0.45))' }}
                 className="phonics-tile inline-flex items-center gap-2 rounded-xl px-5 py-2.5 text-sm font-extrabold text-white shadow-[0_4px_0_rgba(15,23,42,0.18)] hover:brightness-105 whitespace-nowrap shrink-0"
               >
                 <Volume2 className="h-4 w-4" />
@@ -312,7 +312,7 @@ export const SoundboardExplorer: React.FC<SoundboardExplorerProps> = ({
                 Test
               </button>
             </div>
-            <p className="text-xs leading-snug text-slate-500">
+            <p className="text-xs leading-snug text-slate-600">
               Default: <code className="font-mono font-semibold">{selectedPhoneme.ttsRespelling}</code>.
               Tweak letters to fine-tune how your browser voice pronounces this phoneme.
             </p>
@@ -354,7 +354,7 @@ export const SoundboardExplorer: React.FC<SoundboardExplorerProps> = ({
               <span>{btn.label}</span>
               <span
                 className={`font-mono text-xs tabular-nums ${
-                  active ? 'text-slate-300' : 'text-slate-400'
+                  active ? 'text-slate-300' : 'text-slate-600'
                 }`}
               >
                 {btn.count}
@@ -394,7 +394,7 @@ export const SoundboardExplorer: React.FC<SoundboardExplorerProps> = ({
                 <span className="text-2xl leading-none" aria-hidden="true">
                   {phoneme.emoji}
                 </span>
-                <span className="font-mono text-xs font-semibold text-slate-500">
+                <span className="font-mono text-xs font-semibold text-slate-600">
                   /{phoneme.ipa}/
                 </span>
               </div>
@@ -408,7 +408,7 @@ export const SoundboardExplorer: React.FC<SoundboardExplorerProps> = ({
                   {phoneme.tileText}
                 </span>
                 {phoneme.badgeText && (
-                  <span className="text-xs font-bold text-slate-500">
+                  <span className="text-xs font-bold text-slate-600">
                     ({phoneme.badgeText})
                   </span>
                 )}

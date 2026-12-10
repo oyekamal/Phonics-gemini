@@ -274,7 +274,7 @@ export default function App() {
           <button
             type="button"
             onClick={() => setToast(null)}
-            className="rounded-lg p-1 text-slate-400 hover:bg-slate-100 hover:text-slate-700"
+            className="rounded-lg p-1 text-slate-600 hover:bg-slate-100 hover:text-slate-700"
             aria-label="Dismiss message"
           >
             <X className="h-4 w-4" />

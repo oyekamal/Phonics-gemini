@@ -159,7 +159,7 @@ export function VoiceCheck({
   };
 
   if (error) return <p className="text-red-700 font-bold">{error}</p>;
-  if (!manifest) return <p className="text-slate-500">Loading voices…</p>;
+  if (!manifest) return <p className="text-slate-600">Loading voices…</p>;
 
   return (
     <div className="space-y-5">
@@ -274,7 +274,7 @@ export function VoiceCheck({
                   return (
                     <div
                       key={t.n}
-                      className={`grid gap-2 rounded-xl border p-2 sm:grid-cols-[auto_minmax(12rem,1fr)_auto_minmax(10rem,1.2fr)_minmax(8rem,0.8fr)] items-center ${
+                      className={`grid gap-2 rounded-xl border p-2 lg:grid-cols-[auto_minmax(12rem,1fr)_auto_minmax(10rem,1.2fr)_minmax(8rem,0.8fr)] items-center ${
                         using ? 'border-amber-500 bg-amber-50/70' : t.top ? 'border-emerald-400' : 'border-slate-200'
                       }`}
                     >
@@ -300,12 +300,12 @@ export function VoiceCheck({
                             </span>
                           )}
                           {t.close !== undefined && (
-                            <span className="ml-2 text-xs font-normal text-slate-400">match {t.close}</span>
+                            <span className="ml-2 text-xs font-normal text-slate-600">match {t.close}</span>
                           )}
                         </div>
-                        <div className="text-slate-500">
+                        <div className="text-slate-600">
                           {d.voice} · spelling <code className="rounded bg-slate-100 px-1 text-slate-900">{t.text}</code>
-                          {t.g2p && <span className="ml-1 text-xs text-slate-400">(model heard: {t.g2p})</span>}
+                          {t.g2p && <span className="ml-1 text-xs text-slate-600">(model heard: {t.g2p})</span>}
                         </div>
                       </div>
                       <div className="flex gap-1">
@@ -344,14 +344,14 @@ export function VoiceCheck({
                         onChange={(e) => saveMark(key, { note: e.target.value })}
                         placeholder="Comment (what is wrong?)"
                         aria-label={`Comment on take ${t.n} of ${p.grapheme}`}
-                        className="rounded-lg border border-slate-200 px-3 py-2 text-sm min-h-11"
+                        className="w-full min-w-0 rounded-lg border border-slate-200 px-3 py-2 text-sm min-h-11"
                       />
                       <input
                         value={m.spelling || ''}
                         onChange={(e) => saveMark(key, { spelling: e.target.value })}
                         placeholder={`Better spelling than "${t.text}"`}
                         aria-label={`Better spelling for take ${t.n} of ${p.grapheme}`}
-                        className="rounded-lg border border-slate-200 px-3 py-2 text-sm min-h-11"
+                        className="w-full min-w-0 rounded-lg border border-slate-200 px-3 py-2 text-sm min-h-11"
                       />
                     </div>
                   );
@@ -370,7 +370,7 @@ export function VoiceCheck({
       </ul>
 
       {missing.length > 0 && (
-        <p className="text-sm text-slate-500">
+        <p className="text-sm text-slate-600">
           Not made yet (these play the browser voice): {missing.map((p) => p.grapheme).join(', ')}
         </p>
       )}

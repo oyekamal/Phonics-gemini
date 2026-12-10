@@ -209,7 +209,7 @@ export const ListenAndFindGame: React.FC<ListenAndFindGameProps> = ({
             ·
           </span>
           <div className="flex items-center gap-1.5 text-slate-600">
-            <Award className="h-4 w-4 text-slate-500" />
+            <Award className="h-4 w-4 text-slate-600" />
             <span>Best:</span>
             <span className="font-mono text-base font-extrabold tabular-nums text-slate-900">
               {bestStreak}
@@ -225,7 +225,7 @@ export const ListenAndFindGame: React.FC<ListenAndFindGameProps> = ({
             <h2 className="font-display text-2xl sm:text-3xl font-bold text-slate-900">
               Listen closely and tap the matching sound tile!
             </h2>
-            <p className="text-sm font-semibold text-slate-500">
+            <p className="text-sm font-semibold text-slate-600">
               {hasStartedAudio
                 ? 'Tap Replay Sound anytime if you want to hear it again.'
                 : 'Tap the big blue button to hear your first sound.'}
@@ -312,11 +312,11 @@ export const ListenAndFindGame: React.FC<ListenAndFindGameProps> = ({
                     {choice.tileText}
                   </span>
                   {choice.badgeText && (
-                    <span className="mt-1.5 text-xs font-bold text-slate-500">
+                    <span className="mt-1.5 text-xs font-bold text-slate-600">
                       ({choice.badgeText})
                     </span>
                   )}
-                  <span className="mt-2 text-xs font-extrabold text-slate-500">
+                  <span className="mt-2 text-xs font-extrabold text-slate-600">
                     {meta.articulationBadge}
                   </span>
                 </button>

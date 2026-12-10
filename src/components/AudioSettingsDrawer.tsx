@@ -129,7 +129,7 @@ export const AudioSettingsDrawer: React.FC<AudioSettingsDrawerProps> = ({
             <h2 className="font-display text-xl font-semibold text-slate-900">
               Teacher &amp; Audio Export Settings
             </h2>
-            <p className="text-xs text-slate-500">
+            <p className="text-xs text-slate-600">
               Zero-config browser phonics works immediately; add a key for MP3 export.
             </p>
           </div>
@@ -169,7 +169,7 @@ export const AudioSettingsDrawer: React.FC<AudioSettingsDrawerProps> = ({
                     }`}
                   >
                     <span className="text-sm font-bold text-slate-900">{tab.label}</span>
-                    <span className="text-xs text-slate-500">{tab.sub}</span>
+                    <span className="text-xs text-slate-600">{tab.sub}</span>
                   </button>
                 );
               })}
@@ -193,7 +193,7 @@ export const AudioSettingsDrawer: React.FC<AudioSettingsDrawerProps> = ({
               </div>
             )}
             {config.provider === 'soundgarden' && sources.length < 2 && (
-              <p className="mt-3 text-xs text-slate-500">
+              <p className="mt-3 text-xs text-slate-600">
                 To compare with ReadingCraft, human teacher or Jugnu sounds, load those clips once in Voice Check
                 (they stay on your computer). Then pick them here.
               </p>
@@ -217,7 +217,7 @@ export const AudioSettingsDrawer: React.FC<AudioSettingsDrawerProps> = ({
                     </button>
                   ))}
                 </div>
-                <p className="mt-1 text-xs text-slate-500">
+                <p className="mt-1 text-xs text-slate-600">
                   If a source has no clip for a sound, our own voice plays it.
                 </p>
               </div>
@@ -237,7 +237,7 @@ export const AudioSettingsDrawer: React.FC<AudioSettingsDrawerProps> = ({
               >
                 {config.uiSoundsMuted ? (
                   <>
-                    <VolumeX className="h-3.5 w-3.5 text-slate-500" />
+                    <VolumeX className="h-3.5 w-3.5 text-slate-600" />
                     UI Clicks Muted
                   </>
                 ) : (
@@ -344,7 +344,7 @@ export const AudioSettingsDrawer: React.FC<AudioSettingsDrawerProps> = ({
                       <button
                         type="button"
                         onClick={() => setShowKey((s) => !s)}
-                        className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700"
+                        className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-600 hover:text-slate-700"
                         aria-label={showKey ? 'Hide key' : 'Show key'}
                       >
                         {showKey ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
@@ -383,7 +383,7 @@ export const AudioSettingsDrawer: React.FC<AudioSettingsDrawerProps> = ({
                       <button
                         type="button"
                         onClick={() => setShowKey((s) => !s)}
-                        className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700"
+                        className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-600 hover:text-slate-700"
                         aria-label={showKey ? 'Hide key' : 'Show key'}
                       >
                         {showKey ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
@@ -436,7 +436,7 @@ export const AudioSettingsDrawer: React.FC<AudioSettingsDrawerProps> = ({
                       <button
                         type="button"
                         onClick={() => setShowKey((s) => !s)}
-                        className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700"
+                        className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-600 hover:text-slate-700"
                         aria-label={showKey ? 'Hide key' : 'Show key'}
                       >
                         {showKey ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
@@ -459,14 +459,14 @@ export const AudioSettingsDrawer: React.FC<AudioSettingsDrawerProps> = ({
               )}
 
               <div className="rounded-xl bg-slate-900 p-3 text-xs font-mono text-slate-200 overflow-x-auto">
-                <div className="text-slate-400 mb-1">Stop consonant SSML output example:</div>
+                <div className="text-slate-600 mb-1">Stop consonant SSML output example:</div>
                 <code>
                   &lt;break time=&quot;120ms&quot;/&gt;&lt;phoneme alphabet=&quot;ipa&quot;
                   ph=&quot;b&quot;&gt;buh.&lt;/phoneme&gt;&lt;break time=&quot;120ms&quot;/&gt;
                 </code>
               </div>
 
-              <p className="text-xs text-slate-500">
+              <p className="text-xs text-slate-600">
                 Keys stay only in this browser session and are sent directly to your chosen TTS
                 provider to generate and cache MP3 files locally.
               </p>
@@ -477,7 +477,7 @@ export const AudioSettingsDrawer: React.FC<AudioSettingsDrawerProps> = ({
           <section className="rounded-2xl border border-slate-200 bg-slate-50/70 p-4 space-y-3">
             <div className="flex items-center justify-between gap-3">
               <div className="flex items-center gap-2 text-xs font-bold text-slate-700">
-                <Database className="h-4 w-4 text-slate-500" />
+                <Database className="h-4 w-4 text-slate-600" />
                 <span className="tabular-nums">{cacheCount} MP3 files cached locally</span>
               </div>
               <button

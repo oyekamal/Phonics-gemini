@@ -258,7 +258,7 @@ export const WordBlender: React.FC<WordBlenderProps> = ({
                 ? 'Tap a slot, pick sounds, and blend!'
                 : 'Tap each sound tile, then blend them together!'}
             </h2>
-            <p className="text-sm font-semibold text-slate-500">
+            <p className="text-sm font-semibold text-slate-600">
               Hearing each pure phoneme first makes reading new words effortless.
             </p>
           </div>
@@ -340,7 +340,7 @@ export const WordBlender: React.FC<WordBlenderProps> = ({
               type="button"
               onClick={handleBlendTogether}
               disabled={isBlending}
-              className="phonics-tile inline-flex items-center gap-2.5 rounded-2xl bg-emerald-500 px-8 py-4 font-display text-xl font-bold text-white shadow-[0_6px_0_#047857] hover:bg-emerald-600 disabled:opacity-70 whitespace-nowrap"
+              className="phonics-tile inline-flex items-center gap-2.5 rounded-2xl bg-emerald-700 px-8 py-4 font-display text-xl font-bold text-white shadow-[0_6px_0_#047857] hover:bg-emerald-600 disabled:opacity-70 whitespace-nowrap"
             >
               <Play className="h-5 w-5 fill-current" />
               {isBlending ? 'Blending Sounds...' : 'Blend It Together!'}
@@ -408,14 +408,14 @@ export const WordBlender: React.FC<WordBlenderProps> = ({
             <h3 className="font-display text-lg font-bold text-slate-900">
               Pick a sound for Slot {activeSlotIndex + 1}
             </h3>
-            <span className="text-xs font-bold text-slate-500">
+            <span className="text-xs font-bold text-slate-600">
               Click any sound tile below to place it into the highlighted slot
             </span>
           </div>
 
           {customPickerGroups.map((group) => (
             <div key={group.label} className="space-y-2">
-              <div className="text-xs font-extrabold text-slate-500">
+              <div className="text-xs font-extrabold text-slate-600">
                 {group.label}
               </div>
               <div className="flex flex-wrap gap-2">

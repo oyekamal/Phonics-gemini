@@ -278,13 +278,13 @@ export const TeacherAudioLab: React.FC<TeacherAudioLabProps> = ({
 
         {/* Search Filter */}
         <div className="mt-5 relative max-w-md">
-          <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+          <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-600" />
           <input
             type="text"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             aria-label="Filter sounds" placeholder="Filter by grapheme, word, IPA, or category..."
-            className="w-full rounded-xl border border-slate-300 bg-[#FAF8F4] py-2.5 pl-10 pr-4 text-sm font-semibold text-slate-800 placeholder:text-slate-400 focus:border-amber-500 focus:bg-white focus:outline-none"
+            className="w-full rounded-xl border border-slate-300 bg-[#FAF8F4] py-2.5 pl-10 pr-4 text-sm font-semibold text-slate-800 placeholder:text-slate-600 focus:border-amber-500 focus:bg-white focus:outline-none"
           />
         </div>
       </section>
@@ -318,7 +318,7 @@ export const TeacherAudioLab: React.FC<TeacherAudioLabProps> = ({
                     key={phoneme.id}
                     className="hover:bg-slate-50/70 transition-colors"
                   >
-                    <td className="py-3 pl-5 pr-3 font-mono text-xs font-semibold tabular-nums text-slate-400">
+                    <td className="py-3 pl-5 pr-3 font-mono text-xs font-semibold tabular-nums text-slate-600">
                       {String(phoneme.number).padStart(2, '0')}
                     </td>
 
@@ -338,7 +338,7 @@ export const TeacherAudioLab: React.FC<TeacherAudioLabProps> = ({
                           <div className="font-bold text-slate-900">
                             {phoneme.grapheme}
                           </div>
-                          <div className="text-xs font-semibold text-slate-500">
+                          <div className="text-xs font-semibold text-slate-600">
                             {phoneme.emoji} {phoneme.exampleWord}
                           </div>
                         </div>
@@ -353,7 +353,7 @@ export const TeacherAudioLab: React.FC<TeacherAudioLabProps> = ({
                         {meta.shortLabel}
                       </span>
                       {phoneme.isStop && (
-                        <div className="text-xs text-slate-400">
+                        <div className="text-xs text-slate-600">
                           120ms stop pad
                         </div>
                       )}
@@ -371,7 +371,7 @@ export const TeacherAudioLab: React.FC<TeacherAudioLabProps> = ({
                         <button
                           type="button"
                           onClick={() => handleCopySsml(phoneme)}
-                          className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-500 hover:text-slate-900 hover:bg-slate-50"
+                          className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-600 hover:text-slate-900 hover:bg-slate-50"
                           title="Copy SSML XML"
                           aria-label={`Copy SSML for ${phoneme.grapheme}`}
                         >
@@ -429,7 +429,7 @@ export const TeacherAudioLab: React.FC<TeacherAudioLabProps> = ({
               })}
               {filteredPhonemes.length === 0 && (
                 <tr>
-                  <td colSpan={7} className="py-12 text-center text-sm font-semibold text-slate-500">
+                  <td colSpan={7} className="py-12 text-center text-sm font-semibold text-slate-600">
                     No phonemes matched &ldquo;{search}&rdquo;.
                   </td>
                 </tr>
