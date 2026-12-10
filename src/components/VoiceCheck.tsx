@@ -18,6 +18,8 @@ interface Take {
   kind: string;
   model?: string;
   g2p?: string;
+  close?: number;
+  top?: boolean;
 }
 type Manifest = { accents: Record<SgAccent, Record<string, Take[]>> };
 type Mark = { verdict?: 'right' | 'wrong'; note?: string; spelling?: string };
@@ -69,12 +71,22 @@ export function VoiceCheck({
   const [, bump] = useState(0);
   const [copied, setCopied] = useState(false);
   const [modelFilter, setModelFilter] = useState('all');
+  const [closestFirst, setClosestFirst] = useState(true);
   const [refs, setRefs] = useState<Record<string, Blob>>({});
 
   useEffect(() => {
-    Promise.all(REF_NAMES.map(async (n) => [n, await getCachedBlobFromIDB(REF_PREFIX + n)] as const)).then((pairs) =>
-      setRefs(Object.fromEntries(pairs.filter(([, b]) => b)) as Record<string, Blob>)
-    );
+    // Saved in this browser, or (on a local copy of the site only) served beside it in rc/.
+    const fromLocalFolder = async (n: string) => {
+      try {
+        const r = await fetch(`${import.meta.env.BASE_URL}rc/${n}.mp3`);
+        return r.ok && (r.headers.get('content-type') || '').includes('audio') ? await r.blob() : null;
+      } catch {
+        return null;
+      }
+    };
+    Promise.all(
+      REF_NAMES.map(async (n) => [n, (await getCachedBlobFromIDB(REF_PREFIX + n)) || (await fromLocalFolder(n))] as const)
+    ).then((pairs) => setRefs(Object.fromEntries(pairs.filter(([, b]) => b)) as Record<string, Blob>));
   }, []);
 
   const loadRefs = async (files: FileList | null) => {
@@ -113,7 +125,9 @@ export function VoiceCheck({
     new Set(Object.values(manifest?.accents[accent] ?? {}).flat().map((t) => describeTake(t).model))
   ).sort();
   const shownTakes = (id: string) =>
-    takesFor(id).filter((t) => modelFilter === 'all' || describeTake(t).model === modelFilter);
+    takesFor(id)
+      .filter((t) => modelFilter === 'all' || describeTake(t).model === modelFilter)
+      .sort((a, b) => (closestFirst ? (b.close ?? -1) - (a.close ?? -1) : a.n - b.n));
   const ready = PHONEMES.filter((p) => takesFor(p.id).length > 0);
   const missing = PHONEMES.filter((p) => takesFor(p.id).length === 0);
 
@@ -181,6 +195,10 @@ export function VoiceCheck({
             ))}
           </select>
         </label>
+        <label className="flex items-center gap-2 text-sm font-bold text-slate-700">
+          <input type="checkbox" checked={closestFirst} onChange={(e) => setClosestFirst(e.target.checked)} />
+          Closest to ReadingCraft first
+        </label>
         <button
           type="button"
           onClick={copyReview}
@@ -210,6 +228,9 @@ export function VoiceCheck({
         Each take shows the model, the voice and the spelling it was given. Mark it right or wrong, say what is wrong,
         and type a better spelling to try. A spelling between slashes, like <code>/ææ/</code>, means the sound was typed in directly instead of letters. <b>Use</b> makes the whole app play that take.
         {` ${ready.length} sounds ready, ${missing.length} not made yet.`}
+        {' '}
+        <b className="text-emerald-700">Closest</b> marks the 3 takes per sound that a computer measure found most like the
+        ReadingCraft clip (length, loudness shape and sound colour). It is a hint to save time, not a verdict: trust your ear.
       </p>
 
       <ul className="space-y-4">
@@ -227,9 +248,9 @@ export function VoiceCheck({
                   <button
                     type="button"
                     onClick={() => PhonicsAudioEngine.playBlob(refs[REF_FILE[p.id]])}
-                    className="rounded-lg border border-indigo-300 bg-indigo-50 px-3 py-2 text-sm font-bold text-indigo-900 min-h-11"
+                    className="rounded-xl bg-emerald-600 px-4 py-2 text-sm font-bold text-white shadow-sm hover:bg-emerald-700 min-h-11"
                   >
-                    ▶ ReadingCraft
+                    ▶ ReadingCraft (reference)
                   </button>
                 )}
               </div>
@@ -243,7 +264,7 @@ export function VoiceCheck({
                     <div
                       key={t.n}
                       className={`grid gap-2 rounded-xl border p-2 sm:grid-cols-[auto_minmax(12rem,1fr)_auto_minmax(10rem,1.2fr)_minmax(8rem,0.8fr)] items-center ${
-                        using ? 'border-emerald-500 bg-emerald-50/60' : 'border-slate-200'
+                        using ? 'border-amber-500 bg-amber-50/70' : t.top ? 'border-emerald-400' : 'border-slate-200'
                       }`}
                     >
                       <button
@@ -255,7 +276,17 @@ export function VoiceCheck({
                         ▶ {t.n}
                       </button>
                       <div className="text-sm leading-tight">
-                        <div className="font-bold text-slate-900">{d.model}</div>
+                        <div className="font-bold text-slate-900">
+                          {d.model}
+                          {t.top && (
+                            <span className="ml-2 rounded-full border border-emerald-500 px-2 py-0.5 text-xs font-bold text-emerald-700">
+                              Closest
+                            </span>
+                          )}
+                          {t.close !== undefined && (
+                            <span className="ml-2 text-xs font-normal text-slate-400">match {t.close}</span>
+                          )}
+                        </div>
                         <div className="text-slate-500">
                           {d.voice} · spelling <code className="rounded bg-slate-100 px-1 text-slate-900">{t.text}</code>
                           {t.g2p && <span className="ml-1 text-xs text-slate-400">(model heard: {t.g2p})</span>}
