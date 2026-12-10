@@ -93,7 +93,10 @@ export async function fetchLocalClip(name: string): Promise<Blob | null> {
   const hit = localClipCache.get(name);
   if (hit) return hit;
   let blob = await getCachedBlobFromIDB(REF_PREFIX + name);
-  if (!blob) {
+  // Reference-course clips are never hosted, so only probe for them beside a local copy (no 404s on the live site).
+  const isShipped = /^(human|jugnu)-/.test(name);
+  const isLocalHost = typeof location !== 'undefined' && /^(localhost|127\.0\.0\.1|\[::1\]|)$/.test(location.hostname);
+  if (!blob && (isShipped || isLocalHost)) {
     try {
       const r = await fetch(`${import.meta.env.BASE_URL}rc/${name}.mp3`);
       if (r.ok && (r.headers.get('content-type') || '').includes('audio')) blob = await r.blob();
